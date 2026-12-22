@@ -16,6 +16,12 @@ enum ImageLicense {
   Type3 = "Type3"
 }
 
+/// 번역해서 저장하는 언어. 국문 원본은 본 테이블에 있어 여기에 넣지 않습니다.
+enum TranslationLanguage {
+  @@type("pg/text@1")
+  En = "en"
+}
+
 /// 여행지. 칸의 의미는 docs/specs/contracts/data-model.md에 있습니다.
 model Place {
   id                Uuid               @id @onCreate(uuid(7))
@@ -40,4 +46,21 @@ model Place {
   isPublic          Boolean            @default(true)
   createdAt         DateTime           @default(now()) @onCreate(now())
   updatedAt         temporal.UpdatedAt
+
+  translations PlaceTranslation[]
+}
+
+/// 여행지 번역. 여행지 하나에 언어별로 한 줄씩 붙습니다.
+model PlaceTranslation {
+  placeId          Uuid
+  language         TranslationLanguage
+  title            String
+  overview         String?
+  address          String?
+  /// 번역한 원본의 TourAPI 수정일. 여행지의 수정일보다 오래되면 다시 번역합니다.
+  sourceModifiedAt DateTime
+
+  place Place @relation(fields: [placeId], references: [id], onDelete: Cascade)
+
+  @@id([placeId, language])
 }

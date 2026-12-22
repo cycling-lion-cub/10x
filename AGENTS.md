@@ -4,7 +4,7 @@
 
 ## 현재 단계
 
-골격을 만드는 단계입니다. 지금은 `apps/server`(NestJS, GraphQL), `packages/database`(Prisma 8, 여행지 테이블), `packages/graphql`(자동 생성된 스키마)이 있습니다. API는 여행지 목록과 검색을 맡는 `places` 쿼리 하나입니다.
+골격을 만드는 단계입니다. 지금은 `apps/server`(NestJS, GraphQL), `packages/database`(Prisma 8, 여행지와 여행지 번역 테이블), `packages/graphql`(자동 생성된 스키마)이 있습니다. API는 여행지 목록과 검색을 맡는 `places` 쿼리 하나입니다.
 앱이나 패키지가 추가되면 이 항목과 실행 명령어를 갱신합니다.
 
 ## 실행 명령어

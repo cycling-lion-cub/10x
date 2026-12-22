@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'374faf13ce29a3aea5f433f12821e5a7b8268b6a722b5ec9b1c710b1d0c566f2'>;
+  StorageHashBase<'77bac9e303914da6a245f83e90ba5cc5636f96599808ad6de3db6c4090bff8cc'>;
 export type ExecutionHash =
   ExecutionHashBase<'74900c04f97c084bb44b0ec68f492564ef896c3646e255481d7a55b8ceca6e32'>;
 export type ProfileHash =
@@ -303,6 +303,9 @@ type FieldTypeOverrides = {
           readonly input: 'attraction' | 'culture';
         };
       };
+      readonly PlaceTranslation: {
+        readonly language: { readonly output: 'en'; readonly input: 'en' };
+      };
     };
   };
 };
@@ -333,6 +336,9 @@ type ColumnTypeOverrides = {
         readonly output: 'attraction' | 'culture';
         readonly input: 'attraction' | 'culture';
       };
+    };
+    readonly PlaceTranslation: {
+      readonly language: { readonly output: 'en'; readonly input: 'en' };
     };
   };
 };
@@ -375,13 +381,25 @@ export namespace Models {
     type: FieldOutputTypes['public']['Place']['type'];
     updatedAt: FieldOutputTypes['public']['Place']['updatedAt'];
     zipcode: FieldOutputTypes['public']['Place']['zipcode'];
-    readonly [RelationKeys]?: never;
+    translations: public_PlaceTranslation[];
+    readonly [RelationKeys]?: 'translations';
+  };
+  export type public_PlaceTranslation = {
+    address: FieldOutputTypes['public']['PlaceTranslation']['address'];
+    language: FieldOutputTypes['public']['PlaceTranslation']['language'];
+    overview: FieldOutputTypes['public']['PlaceTranslation']['overview'];
+    placeId: FieldOutputTypes['public']['PlaceTranslation']['placeId'];
+    sourceModifiedAt: FieldOutputTypes['public']['PlaceTranslation']['sourceModifiedAt'];
+    title: FieldOutputTypes['public']['PlaceTranslation']['title'];
+    place: public_Place;
+    readonly [RelationKeys]?: 'place';
   };
 }
 
 export declare const models: {
   public: {
     Place: Models.public_Place;
+    PlaceTranslation: Models.public_PlaceTranslation;
   };
 };
 
@@ -551,6 +569,71 @@ type ContractBase = Omit<
               indexes: readonly [];
               foreignKeys: readonly [];
             };
+            readonly PlaceTranslation: {
+              columns: {
+                readonly address: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly language: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly overview: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly placeId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly sourceModifiedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly title: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['placeId', 'language'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'PlaceTranslation_placeId_idx_918e92e1';
+                  readonly prefix: 'PlaceTranslation_placeId_idx';
+                  readonly columns: readonly ['placeId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'PlaceTranslation';
+                    readonly columns: readonly ['placeId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Place';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
           };
           readonly valueSet: {
             readonly ImageLicense: {
@@ -560,6 +643,10 @@ type ContractBase = Omit<
             readonly PlaceType: {
               readonly kind: 'valueSet';
               readonly values: readonly ['attraction', 'culture'];
+            };
+            readonly TranslationLanguage: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['en'];
             };
           };
         };
@@ -573,6 +660,10 @@ type ContractBase = Omit<
   readonly targetFamily: 'sql';
   readonly roots: {
     readonly Place: { readonly namespace: 'public' & NamespaceId; readonly model: 'Place' };
+    readonly PlaceTranslation: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'PlaceTranslation';
+    };
   };
   readonly domain: {
     readonly namespaces: {
@@ -681,7 +772,19 @@ type ContractBase = Omit<
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
             };
-            readonly relations: Record<string, never>;
+            readonly relations: {
+              readonly translations: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'PlaceTranslation';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['placeId'];
+                };
+              };
+            };
             readonly storage: {
               readonly table: 'Place';
               readonly namespaceId: 'public';
@@ -711,6 +814,64 @@ type ContractBase = Omit<
               };
             };
           };
+          readonly PlaceTranslation: {
+            readonly fields: {
+              readonly address: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly language: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly overview: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly placeId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly sourceModifiedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly place: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Place';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['placeId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'PlaceTranslation';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly address: { readonly column: 'address' };
+                readonly language: { readonly column: 'language' };
+                readonly overview: { readonly column: 'overview' };
+                readonly placeId: { readonly column: 'placeId' };
+                readonly sourceModifiedAt: { readonly column: 'sourceModifiedAt' };
+                readonly title: { readonly column: 'title' };
+              };
+            };
+          };
         };
         readonly enum: {
           readonly ImageLicense: {
@@ -727,6 +888,10 @@ type ContractBase = Omit<
               { readonly name: 'Culture'; readonly value: 'culture' },
             ];
           };
+          readonly TranslationLanguage: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [{ readonly name: 'En'; readonly value: 'en' }];
+          };
         };
         readonly enumMemberTypes?: {
           readonly ImageLicense: readonly [
@@ -737,6 +902,7 @@ type ContractBase = Omit<
             { readonly name: 'Attraction'; readonly value: 'attraction' },
             { readonly name: 'Culture'; readonly value: 'culture' },
           ];
+          readonly TranslationLanguage: readonly [{ readonly name: 'En'; readonly value: 'en' }];
         };
       };
     };

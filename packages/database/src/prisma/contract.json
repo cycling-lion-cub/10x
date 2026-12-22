@@ -7,6 +7,10 @@
     "Place": {
       "model": "Place",
       "namespace": "public"
+    },
+    "PlaceTranslation": {
+      "model": "PlaceTranslation",
+      "namespace": "public"
     }
   },
   "domain": {
@@ -36,6 +40,15 @@
               {
                 "name": "Culture",
                 "value": "culture"
+              }
+            ]
+          },
+          "TranslationLanguage": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "En",
+                "value": "en"
               }
             ]
           }
@@ -219,7 +232,23 @@
                 }
               }
             },
-            "relations": {},
+            "relations": {
+              "translations": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "placeId"
+                  ]
+                },
+                "to": {
+                  "model": "PlaceTranslation",
+                  "namespace": "public"
+                }
+              }
+            },
             "storage": {
               "fields": {
                 "address": {
@@ -291,6 +320,103 @@
               },
               "namespaceId": "public",
               "table": "Place"
+            }
+          },
+          "PlaceTranslation": {
+            "fields": {
+              "address": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "language": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "TranslationLanguage",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "overview": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "placeId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "sourceModifiedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "title": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "place": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "placeId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Place",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "address": {
+                  "column": "address"
+                },
+                "language": {
+                  "column": "language"
+                },
+                "overview": {
+                  "column": "overview"
+                },
+                "placeId": {
+                  "column": "placeId"
+                },
+                "sourceModifiedAt": {
+                  "column": "sourceModifiedAt"
+                },
+                "title": {
+                  "column": "title"
+                }
+              },
+              "namespaceId": "public",
+              "table": "PlaceTranslation"
             }
           }
         }
@@ -470,6 +596,95 @@
                   ]
                 }
               ]
+            },
+            "PlaceTranslation": {
+              "checks": [
+                {
+                  "expression": "\"language\" IN ('en')",
+                  "name": "PlaceTranslation_language_check_1221e4c5",
+                  "prefix": "PlaceTranslation_language_check"
+                }
+              ],
+              "columns": {
+                "address": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "language": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "TranslationLanguage",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "overview": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "placeId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "sourceModifiedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "title": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "PlaceTranslation_placeId_idx_918e92e1"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "placeId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "PlaceTranslation"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Place"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "placeId"
+                  ],
+                  "name": "PlaceTranslation_placeId_idx_918e92e1",
+                  "prefix": "PlaceTranslation_placeId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "placeId",
+                  "language"
+                ]
+              },
+              "uniques": []
             }
           },
           "valueSet": {
@@ -486,6 +701,12 @@
                 "attraction",
                 "culture"
               ]
+            },
+            "TranslationLanguage": {
+              "kind": "valueSet",
+              "values": [
+                "en"
+              ]
             }
           }
         },
@@ -493,7 +714,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "374faf13ce29a3aea5f433f12821e5a7b8268b6a722b5ec9b1c710b1d0c566f2"
+    "storageHash": "77bac9e303914da6a245f83e90ba5cc5636f96599808ad6de3db6c4090bff8cc"
   },
   "execution": {
     "executionHash": "74900c04f97c084bb44b0ec68f492564ef896c3646e255481d7a55b8ceca6e32",
