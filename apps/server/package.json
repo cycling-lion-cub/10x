@@ -12,9 +12,14 @@
   },
   "dependencies": {
     "@10x/database": "workspace:*",
+    "@apollo/server": "5.5.5",
+    "@as-integrations/express5": "1.1.2",
+    "@nestjs/apollo": "14.2.2",
     "@nestjs/common": "12.7.3",
     "@nestjs/core": "12.7.3",
+    "@nestjs/graphql": "14.2.2",
     "@nestjs/platform-express": "12.7.3",
+    "graphql": "16.15.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2"
   },
@@ -24,6 +29,8 @@
     "@nestjs/testing": "12.7.3",
     "@swc/core": "^1.16.32",
     "@types/node": "^26.6.12",
+    "@types/pg": "8.23.1",
+    "pg": "8.23.1",
     "typescript": "catalog:",
     "unplugin-swc": "^2.0.0",
     "vitest": "^5.1.2"

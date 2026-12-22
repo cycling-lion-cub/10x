@@ -1,0 +1,40 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+"""공공누리 유형"""
+enum ImageLicense {
+  """출처 표시"""
+  Type1
+
+  """출처 표시, 변경 금지"""
+  Type3
+}
+
+type PageInfo {
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+type Place {
+  address: String
+  id: ID!
+  imageLicense: ImageLicense
+  thumbnailUrl: String
+  title: String!
+}
+
+type PlaceConnection {
+  edges: [PlaceEdge!]!
+  pageInfo: PageInfo!
+}
+
+type PlaceEdge {
+  cursor: String!
+  node: Place!
+}
+
+type Query {
+  """공개된 여행지 목록"""
+  places(after: String, first: Int! = 20): PlaceConnection!
+}
