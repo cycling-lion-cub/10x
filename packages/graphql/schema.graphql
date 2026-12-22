@@ -36,5 +36,11 @@ type PlaceEdge {
 
 type Query {
   """공개된 여행지 목록"""
-  places(after: String, first: Int! = 20): PlaceConnection!
+  places(
+    after: String
+    first: Int! = 20
+
+    """제목 검색어. 대소문자와 띄어쓰기를 구분하지 않습니다."""
+    search: String
+  ): PlaceConnection!
 }

@@ -11,7 +11,13 @@ export class PlacesResolver {
     @Args("first", { type: () => Int, defaultValue: 20 }) first: number,
     @Args("after", { type: () => String, nullable: true })
     after?: string | null,
+    @Args("search", {
+      type: () => String,
+      nullable: true,
+      description: "제목 검색어. 대소문자와 띄어쓰기를 구분하지 않습니다.",
+    })
+    search?: string | null,
   ): Promise<PlaceConnection> {
-    return this.placesService.findPage(first, after);
+    return this.placesService.findPage(first, after, search);
   }
 }

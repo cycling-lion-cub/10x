@@ -12,6 +12,7 @@ export class PlacesService {
   async findPage(
     first: number,
     after?: string | null,
+    search?: string | null,
   ): Promise<PlaceConnection> {
     if (first < 1 || first > MAX_PAGE_SIZE) {
       throw new BadRequestException(
@@ -24,7 +25,11 @@ export class PlacesService {
     }
 
     // 하나 더 가져와서 다음 페이지가 있는지 확인합니다.
-    const places = await this.placesRepository.findPublic(first + 1, cursor);
+    const places = await this.placesRepository.findPublic(
+      first + 1,
+      cursor,
+      search?.trim() || null,
+    );
     const edges = places
       .slice(0, first)
       .map((place) => ({ cursor: encodeCursor(place), node: place }));
