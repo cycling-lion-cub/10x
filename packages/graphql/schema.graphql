@@ -11,6 +11,15 @@ enum ImageLicense {
   Type3
 }
 
+"""응답 언어"""
+enum Lang {
+  """영어 번역. 번역이 없는 콘텐츠는 빠집니다"""
+  EN
+
+  """국문 원본"""
+  KO
+}
+
 type PageInfo {
   endCursor: String
   hasNextPage: Boolean!
@@ -39,8 +48,9 @@ type Query {
   places(
     after: String
     first: Int! = 20
+    lang: Lang! = EN
 
-    """제목 검색어. 대소문자와 띄어쓰기를 구분하지 않습니다."""
+    """고른 언어의 제목에서 찾습니다. 대소문자와 띄어쓰기를 구분하지 않습니다."""
     search: String
   ): PlaceConnection!
 }
