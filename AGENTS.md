@@ -18,7 +18,7 @@
 - 개발 서버: `pnpm dev` (server는 http://localhost:4000, 확인 주소는 `/health`, GraphQL 시험 화면은 `/graphql`)
 - 빌드: `pnpm build` (타입 검사 포함)
 - 타입 검사: `pnpm check-types`
-- 테스트: `pnpm test` (로컬 DB가 켜져 있어야 합니다. 테스트 전용 DB `nori_test`를 매번 새로 만듭니다)
+- 테스트: `pnpm test` (로컬 DB가 켜져 있어야 합니다. 테스트 전용 DB `10x_test`를 매번 새로 만듭니다)
 - 린트: `pnpm lint`
 - 포맷: `pnpm format` (검사만 할 때는 `pnpm format:check`)
 
