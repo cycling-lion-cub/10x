@@ -1,3 +1,7 @@
 # 문서는 직접 정리합니다
 *.md
 pnpm-lock.yaml
+# Prisma가 만드는 파일입니다.
+packages/database/src/prisma/contract.json
+packages/database/src/prisma/contract.d.ts
+packages/database/migrations/
