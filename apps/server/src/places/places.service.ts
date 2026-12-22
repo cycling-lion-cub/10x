@@ -1,5 +1,6 @@
 import { BadRequestException, Injectable } from "@nestjs/common";
 import { decodeCursor, encodeCursor } from "../graphql/cursor.js";
+import type { Lang } from "../graphql/lang.js";
 import type { PlaceConnection } from "./places.model.js";
 import { PlacesRepository } from "./places.repository.js";
 
@@ -10,6 +11,7 @@ export class PlacesService {
   constructor(private readonly placesRepository: PlacesRepository) {}
 
   async findPage(
+    lang: Lang,
     first: number,
     after?: string | null,
     search?: string | null,
@@ -26,6 +28,7 @@ export class PlacesService {
 
     // 하나 더 가져와서 다음 페이지가 있는지 확인합니다.
     const places = await this.placesRepository.findPublic(
+      lang,
       first + 1,
       cursor,
       search?.trim() || null,
