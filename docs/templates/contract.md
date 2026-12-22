@@ -20,7 +20,7 @@ Anthropic·OpenAI의 공식 계약 문서 템플릿이 없어, OpenAI 쿡북의 
 
 ## 약속 내용
 
-- 정본 파일: 실제 기준이 되는 파일 경로 (예: `packages/graphql/places.graphql`)
+- 정본 파일: 실제 기준이 되는 파일 경로 (예: `apps/server/src/places/places.model.ts`)
 - 규칙과 필드: 형식은 계약마다 자유롭게 작성하되, 표 대신 불릿을 사용합니다
 - 예시: 스키마 조각, 요청·응답 샘플
 - 예외 상황: 값이 없을 때, 실패할 때
