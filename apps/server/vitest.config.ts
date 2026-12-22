@@ -1,11 +1,14 @@
 import swc from "unplugin-swc";
 import { defineConfig } from "vitest/config";
+import { testDatabaseUrl } from "./test/database.js";
 
 export default defineConfig({
   test: {
     include: ["src/**/*.test.ts"],
-    // 실제로 접속하지 않는 주소입니다. 서버를 켜는 데 값이 필요해서 넣습니다.
-    env: { DATABASE_URL: "postgresql://test@localhost:1/test" },
+    globalSetup: "test/database.ts",
+    env: { DATABASE_URL: testDatabaseUrl },
+    // 테스트 파일들이 같은 DB를 쓰므로 하나씩 실행합니다.
+    fileParallelism: false,
   },
   // Vitest의 기본 변환기 대신 SWC를 써서 NestJS가 읽는 데코레이터 정보를 만듭니다.
   plugins: [

@@ -11,3 +11,5 @@ allowBuilds:
   "@swc/core": true
   # Prisma CLI가 함께 설치합니다. 스크립트 없이도 동작합니다.
   esbuild: false
+  # Apollo Server가 함께 설치합니다. 버전 형식을 점검하는 스크립트라 없어도 동작합니다.
+  "@apollo/protobufjs": false
