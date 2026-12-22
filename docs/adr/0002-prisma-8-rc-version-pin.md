@@ -30,7 +30,11 @@
 
 ## 고정한 버전
 
-- 설치 후 작성합니다.
+2026-12-22 설치 기준입니다. 이때의 최신 RC입니다.
+
+- CLI: `prisma` 8.0.0-rc.45
+- DB 패키지: `@prisma/orm-postgres`, `@prisma/orm-framework`, `@prisma/orm-toolchain`, `@prisma/orm-family-sql`, `@prisma/orm-target-postgres` 모두 8.0.0-rc.29 (CLI rc.45가 요구하는 버전)
+- 함께 요구하는 패키지: `pg` 8.23.1, `temporal-polyfill` 1.0.9
 
 ## 결과
 

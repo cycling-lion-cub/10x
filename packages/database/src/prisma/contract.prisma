@@ -1,0 +1,44 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+enum PlaceType {
+  @@type("pg/text@1")
+  Attraction = "attraction"
+  Culture    = "culture"
+}
+
+enum ImageLicense {
+  @@type("pg/text@1")
+  Type1 = "Type1"
+  Type3 = "Type3"
+}
+
+/// 여행지. 칸의 의미는 docs/specs/contracts/data-model.md에 있습니다.
+model Place {
+  id                Int                @id @default(autoincrement())
+  tourApiId         String             @unique
+  type              PlaceType
+  title             String
+  overview          String?
+  address           String?
+  addressDetail     String?
+  zipcode           String?
+  latitude          Float?
+  longitude         Float?
+  regionCode        String?
+  districtCode      String?
+  category1         String?
+  category2         String?
+  category3         String?
+  imageUrl          String?
+  thumbnailUrl      String?
+  imageLicense      ImageLicense?
+  tourApiModifiedAt DateTime
+  isPublic          Boolean            @default(true)
+  createdAt         DateTime           @default(now()) @onCreate(now())
+  updatedAt         temporal.UpdatedAt
+}

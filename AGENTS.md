@@ -4,7 +4,7 @@
 
 ## 현재 단계
 
-골격을 만드는 단계입니다. 지금은 `apps/server`(NestJS)만 있고, DB와 GraphQL은 아직 연결하지 않았습니다.
+골격을 만드는 단계입니다. 지금은 `apps/server`(NestJS)와 `packages/database`(Prisma 8, 여행지 테이블)가 있고, GraphQL은 아직 연결하지 않았습니다.
 앱이나 패키지가 추가되면 이 항목과 실행 명령어를 갱신합니다.
 
 ## 실행 명령어
@@ -12,12 +12,22 @@
 레포 루트에서 실행합니다.
 
 - 설치: `pnpm install`
+- 환경변수: `.env.example`을 `.env`로 복사한 뒤 값을 채웁니다
+- 로컬 DB 켜기: `docker compose up -d --wait` (주소는 `localhost:5434`)
+- 마이그레이션 적용: `pnpm db:migrate`
 - 개발 서버: `pnpm dev` (server는 http://localhost:4000, 확인 주소는 `/health`)
 - 빌드: `pnpm build` (타입 검사 포함)
 - 타입 검사: `pnpm check-types`
 - 테스트: `pnpm test`
 - 린트: `pnpm lint`
 - 포맷: `pnpm format` (검사만 할 때는 `pnpm format:check`)
+
+DB 스키마를 바꿀 때는 `packages/database`에서 아래 순서로 실행하고, 생성된 파일을 함께 커밋합니다.
+
+1. `src/prisma/contract.prisma` 수정
+2. `pnpm contract:emit` (타입 생성)
+3. `pnpm migration:plan --name 바꾼_내용` (마이그레이션 파일 생성. 이름은 영문)
+4. `pnpm db:migrate` (DB에 적용)
 
 ## 작업 전에 읽을 문서
 
