@@ -4,3 +4,14 @@ CLAUDE.local.md
 .env
 .env.*
 !.env.example
+
+# 설치·빌드 결과물
+node_modules/
+dist/
+.next/
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# 에이전트 작업 상태
+.omc/
