@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+
+# 여러 앱이 함께 쓰는 버전은 여기 한 곳에서 관리합니다.
+catalog:
+  typescript: 6.0.3
