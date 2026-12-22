@@ -128,6 +128,77 @@ describe("places", () => {
     expect(secondPage.titles).toEqual(["오래된 곳"]);
   });
 
+  it.each(["gyeongbok gung", "Gyeongbokgung", "BOKG", "  gyeongbokgung  "])(
+    '"%s"로 검색하면 대소문자와 띄어쓰기가 달라도 찾는다',
+    async (search) => {
+      await savePlace("Gyeongbokgung Palace");
+      await savePlace("Gyeongbok Gung Gate");
+      await savePlace("Namsan Tower");
+
+      expect((await getPage(`(search: "${search}")`)).titles).toEqual([
+        "Gyeongbok Gung Gate",
+        "Gyeongbokgung Palace",
+      ]);
+    },
+  );
+
+  it("국문 제목도 띄어쓰기와 상관없이 찾는다", async () => {
+    await savePlace("국립 중앙 박물관");
+    await savePlace("남산서울타워");
+
+    expect((await getPage('(search: "중앙박물관")')).titles).toEqual([
+      "국립 중앙 박물관",
+    ]);
+  });
+
+  it("검색해도 비공개 여행지는 응답하지 않는다", async () => {
+    await savePlace("경복궁", { isPublic: false });
+
+    expect(await getPage('(search: "경복궁")')).toEqual({
+      titles: [],
+      hasNextPage: false,
+      endCursor: null,
+    });
+  });
+
+  it.each(["", "   "])(
+    "검색어가 비어 있으면(%j) 전체를 응답한다",
+    async (search) => {
+      await savePlace("경복궁");
+
+      expect((await getPage(`(search: "${search}")`)).titles).toEqual([
+        "경복궁",
+      ]);
+    },
+  );
+
+  it("%, _, 따옴표는 글자 그대로 검색한다", async () => {
+    await savePlace("100% 체험관");
+    await savePlace("king's road");
+    await savePlace("경복궁");
+
+    expect((await getPage('(search: "%")')).titles).toEqual(["100% 체험관"]);
+    expect((await getPage('(search: "_")')).titles).toEqual([]);
+    expect((await getPage(`(search: "king's")`)).titles).toEqual([
+      "king's road",
+    ]);
+  });
+
+  it("검색 결과도 겹치거나 빠지지 않고 이어 받는다", async () => {
+    for (const title of ["궁 1", "산 1", "궁 2", "산 2", "궁 3"])
+      await savePlace(title);
+
+    const firstPage = await getPage('(first: 2, search: "궁")');
+    const secondPage = await getPage(
+      `(first: 2, search: "궁", after: "${firstPage.endCursor}")`,
+    );
+
+    expect(firstPage.titles).toEqual(["궁 3", "궁 2"]);
+    expect(firstPage.hasNextPage).toBe(true);
+    expect(secondPage.titles).toEqual(["궁 1"]);
+    expect(secondPage.hasNextPage).toBe(false);
+  });
+
   it.each(["(first: 0)", "(first: 51)", '(after: "abc")'])(
     "잘못된 인자 %s는 요청 오류로 응답한다",
     async (args) => {
