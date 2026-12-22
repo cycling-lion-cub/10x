@@ -43,7 +43,7 @@ DB 스키마를 바꿀 때는 `packages/database`에서 아래 순서로 실행�
 - 기능 스펙: `docs/specs/features/`
 - 공통 계약: `docs/specs/contracts/`
 - 기술 결정: `docs/adr/`
-- 문서 템플릿: `docs/templates/` (공통 계약은 `contract.md`)
+- 문서 템플릿: `docs/templates/` (공통 계약은 `contract.md`, 기능 스펙은 `feature.md`)
 
 ## 작업 경계
 
@@ -71,7 +71,7 @@ DB 스키마를 바꿀 때는 `packages/database`에서 아래 순서로 실행�
   - 스코프: 바뀐 위치입니다(`web`, `server`, `cron`, `database`, `graphql`). 한 곳으로 특정할 수 없으면 생략합니다. 예: `chore: pnpm 워크스페이스 설정 추가`
 - 브랜치 이름은 `타입/영문-이름` 형식이고, 이름은 소문자 두세 단어로 짧게 씁니다. 예: `feat/server-setup`
 - `main`에 직접 올리지 않습니다. 모든 변경은 브랜치에서 PR로 올립니다.
-- PR은 기능 하나 단위로 작게 유지합니다.
+- PR은 작게 유지합니다. 스펙 하나를 여러 PR로 나눌 수 있고, 각 PR은 따로 확인할 수 있어야 합니다.
 - PR 제목은 커밋 메시지와 같은 형식으로, 본문은 [PR 템플릿](.github/pull_request_template.md)에 맞춰 작성합니다.
 - PR은 squash로 병합합니다. PR 제목이 `main`에 남는 커밋 제목이 됩니다.
 - 커밋과 PR 생성은 에이전트가 할 수 있습니다. 병합은 사람이 내용을 확인한 뒤 직접 합니다.
