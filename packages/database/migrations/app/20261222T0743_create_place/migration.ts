@@ -1,6 +1,6 @@
 #!/usr/bin/env -S node
-import type { Contract as End } from '../../snapshots/c389dcaacf4af9832adcb7fe36f187c4618444c46fafd52a5a5f81e366d2b375/contract';
-import endContract from '../../snapshots/c389dcaacf4af9832adcb7fe36f187c4618444c46fafd52a5a5f81e366d2b375/contract.json' with { type: 'json' };
+import type { Contract as End } from '../../snapshots/374faf13ce29a3aea5f433f12821e5a7b8268b6a722b5ec9b1c710b1d0c566f2/contract';
+import endContract from '../../snapshots/374faf13ce29a3aea5f433f12821e5a7b8268b6a722b5ec9b1c710b1d0c566f2/contract.json' with { type: 'json' };
 import {
   Migration,
   MigrationCLI,
@@ -33,7 +33,7 @@ export default class M extends Migration<never, End> {
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
           col('districtCode', 'text', { codecRef: { codecId: 'pg/text@1' } }),
-          col('id', 'SERIAL', { notNull: true, codecRef: { codecId: 'pg/int4@1' } }),
+          col('id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
           col('imageLicense', 'text', { codecRef: { codecId: 'pg/text@1' } }),
           col('imageUrl', 'text', { codecRef: { codecId: 'pg/text@1' } }),
           col('isPublic', 'bool', {

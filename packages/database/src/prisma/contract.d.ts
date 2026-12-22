@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'c389dcaacf4af9832adcb7fe36f187c4618444c46fafd52a5a5f81e366d2b375'>;
+  StorageHashBase<'374faf13ce29a3aea5f433f12821e5a7b8268b6a722b5ec9b1c710b1d0c566f2'>;
 export type ExecutionHash =
-  ExecutionHashBase<'0250d9a948227cb69f71762096aa2fb13c84d55055c898aad4fccdf147e3034f'>;
+  ExecutionHashBase<'74900c04f97c084bb44b0ec68f492564ef896c3646e255481d7a55b8ceca6e32'>;
 export type ProfileHash =
   ProfileHashBase<'acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310'>;
 
@@ -450,13 +450,9 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly id: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
                   readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'function';
-                    readonly expression: 'autoincrement()';
-                  };
                   readonly many: false;
                 };
                 readonly imageLicense: {
@@ -618,7 +614,7 @@ type ContractBase = Omit<
               };
               readonly id: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
               };
               readonly imageLicense: {
                 readonly nullable: true;
@@ -781,6 +777,14 @@ type ContractBase = Omit<
           readonly ref: {
             readonly entry: 'Place';
             readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv7'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'Place';
+            readonly field: 'id';
             readonly namespace: 'public';
           };
         },

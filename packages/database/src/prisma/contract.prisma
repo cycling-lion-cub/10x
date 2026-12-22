@@ -1,5 +1,4 @@
 // use prisma-8
-
 capabilities {
   +postgres18
   +postgresDriver
@@ -8,7 +7,7 @@ capabilities {
 enum PlaceType {
   @@type("pg/text@1")
   Attraction = "attraction"
-  Culture    = "culture"
+  Culture = "culture"
 }
 
 enum ImageLicense {
@@ -19,7 +18,7 @@ enum ImageLicense {
 
 /// 여행지. 칸의 의미는 docs/specs/contracts/data-model.md에 있습니다.
 model Place {
-  id                Int                @id @default(autoincrement())
+  id                Uuid               @id @onCreate(uuid(7))
   tourApiId         String             @unique
   type              PlaceType
   title             String

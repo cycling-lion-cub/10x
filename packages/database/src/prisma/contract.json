@@ -98,7 +98,7 @@
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/int4@1",
+                  "codecId": "pg/uuid@1",
                   "kind": "scalar"
                 }
               },
@@ -359,12 +359,8 @@
                   "nullable": true
                 },
                 "id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "default": {
-                    "expression": "autoincrement()",
-                    "kind": "function"
-                  },
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
                   "nullable": false
                 },
                 "imageLicense": {
@@ -497,10 +493,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "c389dcaacf4af9832adcb7fe36f187c4618444c46fafd52a5a5f81e366d2b375"
+    "storageHash": "374faf13ce29a3aea5f433f12821e5a7b8268b6a722b5ec9b1c710b1d0c566f2"
   },
   "execution": {
-    "executionHash": "0250d9a948227cb69f71762096aa2fb13c84d55055c898aad4fccdf147e3034f",
+    "executionHash": "74900c04f97c084bb44b0ec68f492564ef896c3646e255481d7a55b8ceca6e32",
     "mutations": {
       "defaults": [
         {
@@ -514,6 +510,17 @@
           "ref": {
             "entry": "Place",
             "field": "createdAt",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "uuidv7",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "Place",
+            "field": "id",
             "namespace": "public"
           }
         },
