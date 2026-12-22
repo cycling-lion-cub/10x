@@ -12,6 +12,7 @@ dist/
 .turbo/
 coverage/
 *.tsbuildinfo
+next-env.d.ts
 
 # 에이전트 작업 상태
 .omc/

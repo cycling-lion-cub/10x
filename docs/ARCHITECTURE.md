@@ -47,6 +47,7 @@ Google OAuth ──▶ server (자체 세션 발급) ──▶ 회원·댓글 �
 - Node: 26 (LTS). 이전 팀 합의는 22.18 이상이었습니다
 - pnpm: 12.30.1로 고정합니다
 - TypeScript: web·server·cron 모두 6.0.3. NestJS CLI가 아직 7을 지원하지 않습니다
+- FE 빌드·실행: Next.js 16을 Webpack으로 실행합니다(`--webpack`). 기본값인 Turbopack은 vanilla-extract가 아직 실험적으로만 지원합니다
 - BE 빌드·실행: NestJS CLI (`nest build`, `nest start`)
 - 린트 Oxlint, 포맷 Prettier, 테스트 Vitest
 - GraphQL 방식: 코드 우선. server의 TypeScript 클래스와 데코레이터가 원본입니다
@@ -67,7 +68,6 @@ Google OAuth ──▶ server (자체 세션 발급) ──▶ 회원·댓글 �
 - 지도 공급자
 - 로컬 DB 데이터 확보 방법 (각자 TourAPI 수집 또는 초기 데이터 공유)
 - AWS에 비밀값을 넣는 방식
-- Next.js 16과 vanilla-extract를 함께 쓸 때의 설정 (골격 작업 때 확인)
 - TourAPI 이미지 주소가 `http`인 경우의 처리 (HTTPS 화면에서 막힐 수 있음)
 
 ## 3. 레포 구조 (제안)
