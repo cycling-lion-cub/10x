@@ -4,8 +4,20 @@
 
 ## 현재 단계
 
-문서 작성 단계이며 아직 코드가 없습니다.
-코드 뼈대가 들어오면 이 항목과 실행 명령어를 갱신합니다.
+골격을 만드는 단계입니다. 지금은 `apps/server`(NestJS)만 있고, DB와 GraphQL은 아직 연결하지 않았습니다.
+앱이나 패키지가 추가되면 이 항목과 실행 명령어를 갱신합니다.
+
+## 실행 명령어
+
+레포 루트에서 실행합니다.
+
+- 설치: `pnpm install`
+- 개발 서버: `pnpm dev` (server는 http://localhost:4000, 확인 주소는 `/health`)
+- 빌드: `pnpm build` (타입 검사 포함)
+- 타입 검사: `pnpm check-types`
+- 테스트: `pnpm test`
+- 린트: `pnpm lint`
+- 포맷: `pnpm format` (검사만 할 때는 `pnpm format:check`)
 
 ## 작업 전에 읽을 문서
 
