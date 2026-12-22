@@ -2,7 +2,7 @@
 
 ## 상태
 
-제안 (팀 확인 필요) · 2026-12-21
+제안 (팀 확인 필요) · 2026-12-21 작성, 2026-12-22 GraphQL 방식 변경 반영
 
 ## 목적
 
@@ -19,8 +19,9 @@ web이 여행지와 행사의 목록, 검색, 상세를 server에 어떻게 요�
 
 ## 약속 내용
 
-- 정본 파일: `packages/graphql`의 스키마 파일 (골격 작업 때 생성). 이 문서의 스키마 조각은 예시입니다
-- 방식: GraphQL 스키마 우선 ([ADR 0001](../../adr/0001-graphql-schema-first-apollo.md))
+- 정본 파일: `apps/server`의 GraphQL 타입·리졸버 코드 (골격 작업 때 작성). 이 문서의 스키마 조각은 예시입니다
+- 생성 파일: `packages/graphql`의 스키마 파일. server 코드에서 자동 생성되며 직접 고치지 않습니다
+- 방식: GraphQL 코드 우선 ([ADR 0001](../../adr/0001-graphql-code-first-apollo.md))
 
 ### 쿼리
 

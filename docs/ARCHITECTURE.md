@@ -30,11 +30,11 @@ Google OAuth ──▶ server (자체 세션 발급) ──▶ 회원·댓글 �
 
 - FE: Next.js, React, TypeScript
 - FE 스타일링: vanilla-extract
+- FE 서버 데이터 캐시: TanStack Query (React Query). server에서 받아 온 데이터를 브라우저에서 캐시합니다
 - BE: Node.js, NestJS
 - API: GraphQL, FE 타입은 GraphQL Codegen으로 생성
 - DB: PostgreSQL, Prisma 8
 - 개발 환경: Docker Compose
-- Node: 22.18 이상 (Prisma 8 요구사항)
 - FE 배포: Vercel 기본 URL (도메인 구매는 결과를 보고 결정)
 - BE 배포: AWS ECS 컨테이너, 이중화
 - 데이터: 1차는 TourAPI만 사용
@@ -44,7 +44,14 @@ Google OAuth ──▶ server (자체 세션 발급) ──▶ 회원·댓글 �
 
 ### 제안 (팀 확인 필요)
 
-- GraphQL 방식: 스키마 우선. `.graphql` 파일을 `packages/graphql`에 모아 먼저 합의하고, FE·BE가 같은 파일에서 타입을 만듭니다
+- Node: 26 (LTS). 이전 팀 합의는 22.18 이상이었습니다
+- pnpm: 12.30.1로 고정합니다
+- TypeScript: web·server·cron 모두 6.0.3. NestJS CLI가 아직 7을 지원하지 않습니다
+- BE 빌드·실행: NestJS CLI (`nest build`, `nest start`)
+- 린트 Oxlint, 포맷 Prettier, 테스트 Vitest
+- GraphQL 방식: 코드 우선. server의 TypeScript 클래스와 데코레이터가 원본입니다
+  - NestJS가 이 코드로 스키마 파일을 자동 생성해 `packages/graphql`에 둡니다. 이 파일은 직접 고치지 않습니다
+  - web은 생성된 스키마 파일을 Codegen으로 읽어 FE 타입을 만듭니다
 - GraphQL 서버 라이브러리: Apollo (`@nestjs/apollo`)
 - Prisma 8 (현재 RC만 출시됨)
   - 버전: 설치 시점의 최신 RC 중 서로 맞는 조합(CLI와 DB 패키지)을 정확한 버전으로 함께 고정합니다(`^` 없이). 올릴 때는 팀이 함께 올립니다. 정확한 조합은 ADR에 남깁니다
@@ -55,6 +62,7 @@ Google OAuth ──▶ server (자체 세션 발급) ──▶ 회원·댓글 �
 
 ### 미정
 
+- web에서 GraphQL 요청을 보내는 도구 (`fetch`로 만든 공통 함수 또는 `graphql-request`)
 - 번역 방식과 공급자 (외부 번역 API 또는 경량 번역 모델 직접 실행)
 - 지도 공급자
 - 로컬 DB 데이터 확보 방법 (각자 TourAPI 수집 또는 초기 데이터 공유)
@@ -72,7 +80,7 @@ Google OAuth ──▶ server (자체 세션 발급) ──▶ 회원·댓글 �
 │   └── cron/         # NestJS, HTTP 없이 실행하는 정기 수집 앱
 ├── packages/
 │   ├── database/     # Prisma 스키마 (server·cron이 함께 사용)
-│   └── graphql/      # GraphQL 스키마 (server·web이 함께 사용)
+│   └── graphql/      # server가 자동 생성한 GraphQL 스키마 (web이 읽음)
 └── docs/
 ```
 
@@ -88,14 +96,14 @@ apps/server/src/
 ├── app.module.ts
 ├── places/
 │   ├── places.module.ts
+│   ├── places.model.ts       # GraphQL 타입 정의
 │   ├── places.resolver.ts    # 요청 받기
 │   ├── places.service.ts     # 로직
 │   └── places.repository.ts  # Prisma로 DB 접근
 ├── events/                   # 같은 모양
 ├── comments/                 # 같은 모양
 ├── auth/                     # Google 로그인·세션
-├── prisma/                   # DB 연결 (모든 모듈이 공유)
-└── graphql.ts                # packages/graphql 스키마에서 생성된 타입
+└── prisma/                   # DB 연결 (모든 모듈이 공유)
 ```
 
 - NestJS 기본 예시와의 차이는 레포지토리 계층 하나입니다. 서비스에는 로직만 남기고 DB 코드는 레포지토리로 분리합니다.
