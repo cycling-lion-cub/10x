@@ -3,7 +3,8 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build", "check-types"],
-      "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**"],
+      "env": ["SERVER_URL"]
     },
     "check-types": {
       "dependsOn": ["^build"]
@@ -14,6 +15,7 @@
     "dev": {
       "dependsOn": ["^build"],
       "cache": false,
+      "env": ["SERVER_URL"],
       "persistent": true
     }
   }
