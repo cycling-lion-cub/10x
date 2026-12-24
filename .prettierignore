@@ -7,3 +7,5 @@ packages/database/src/prisma/contract.d.ts
 packages/database/migrations/
 # NestJS가 만드는 파일입니다.
 packages/graphql/schema.graphql
+# GraphQL Codegen이 만드는 파일입니다.
+apps/web/src/graphql/generated/

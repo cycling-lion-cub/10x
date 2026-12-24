@@ -1,0 +1,17 @@
+query Places($lang: Lang!, $after: String, $search: String) {
+  places(lang: $lang, after: $after, search: $search) {
+    edges {
+      node {
+        id
+        title
+        address
+        thumbnailUrl
+        imageLicense
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}

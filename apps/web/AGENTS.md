@@ -4,3 +4,6 @@ web(Next.js)에서 작업할 때만 해당하는 규칙입니다. 공통 규칙�
 
 - Next.js 코드를 쓰기 전에 설치된 버전의 문서(`node_modules/next/dist/docs/`)를 확인합니다. 학습한 내용과 사용법이나 파일 구조가 다를 수 있습니다.
 - Next.js는 Webpack으로 실행합니다(`--webpack`). 이유는 [ARCHITECTURE](../../docs/ARCHITECTURE.md)에 있습니다.
+- GraphQL 쿼리는 쓰는 기능 폴더에 `.graphql` 파일로 두고, `src/graphql/request.ts`의 `request`로 보냅니다.
+- `.graphql` 파일이나 server의 스키마가 바뀌면 이 폴더에서 `pnpm codegen`을 실행합니다. `src/graphql/generated/`는 직접 고치지 않고 함께 커밋합니다.
+- server 주소는 환경변수 `SERVER_URL`로 바꿉니다. 없으면 `http://localhost:4000`을 씁니다. 빌드할 때 정해지므로 값을 바꾸면 다시 빌드합니다.

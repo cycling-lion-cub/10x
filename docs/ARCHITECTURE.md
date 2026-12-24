@@ -48,6 +48,7 @@ Google OAuth ──▶ server (자체 세션 발급) ──▶ 회원·댓글 �
 - pnpm: 12.30.1로 고정합니다
 - TypeScript: web·server·cron 모두 6.0.3. NestJS CLI가 아직 7을 지원하지 않습니다
 - FE 빌드·실행: Next.js 16을 Webpack으로 실행합니다(`--webpack`). 기본값인 Turbopack은 vanilla-extract가 아직 실험적으로만 지원합니다
+- FE GraphQL 요청: `fetch`로 만든 공통 함수. 요청 하나를 보내고 받는 일이라 라이브러리를 더하지 않습니다
 - BE 빌드·실행: NestJS CLI (`nest build`, `nest start`)
 - 린트 Oxlint, 포맷 Prettier, 테스트 Vitest
 - GraphQL 방식: 코드 우선. server의 TypeScript 클래스와 데코레이터가 원본입니다
@@ -63,7 +64,6 @@ Google OAuth ──▶ server (자체 세션 발급) ──▶ 회원·댓글 �
 
 ### 미정
 
-- web에서 GraphQL 요청을 보내는 도구 (`fetch`로 만든 공통 함수 또는 `graphql-request`)
 - 번역 방식과 공급자 (외부 번역 API 또는 경량 번역 모델 직접 실행)
 - 지도 공급자
 - 로컬 DB 데이터 확보 방법 (각자 TourAPI 수집 또는 초기 데이터 공유)
