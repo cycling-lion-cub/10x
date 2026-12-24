@@ -4,7 +4,7 @@
 
 ## 현재 단계
 
-골격을 만드는 단계입니다. 지금은 `apps/server`(NestJS, GraphQL), `packages/database`(Prisma 8, 여행지와 여행지 번역 테이블), `packages/graphql`(자동 생성된 스키마)이 있습니다. API는 여행지 목록과 검색을 맡는 `places` 쿼리 하나이고, 영어(기본)와 국문으로 응답합니다.
+골격을 만드는 단계입니다. 지금은 `apps/web`(Next.js, 빈 화면), `apps/server`(NestJS, GraphQL), `packages/database`(Prisma 8, 여행지와 여행지 번역 테이블), `packages/graphql`(자동 생성된 스키마)이 있습니다. API는 여행지 목록과 검색을 맡는 `places` 쿼리 하나이고, 영어(기본)와 국문으로 응답합니다.
 앱이나 패키지가 추가되면 이 항목과 실행 명령어를 갱신합니다.
 
 ## 실행 명령어
@@ -15,21 +15,22 @@
 - 환경변수: `.env.example`을 `.env`로 복사한 뒤 값을 채웁니다
 - 로컬 DB 켜기: `docker compose up -d --wait` (주소는 `localhost:5434`)
 - 마이그레이션 적용: `pnpm db:migrate`
-- 개발 서버: `pnpm dev` (server는 http://localhost:4000, 확인 주소는 `/health`, GraphQL 시험 화면은 `/graphql`)
+- 개발 서버: `pnpm dev` (web은 http://localhost:3000, server는 http://localhost:4000, 확인 주소는 `/health`, GraphQL 시험 화면은 `/graphql`)
 - 빌드: `pnpm build` (타입 검사 포함)
 - 타입 검사: `pnpm check-types`
 - 테스트: `pnpm test` (로컬 DB가 켜져 있어야 합니다. 테스트 전용 DB `10x_test`를 매번 새로 만듭니다)
 - 린트: `pnpm lint`
 - 포맷: `pnpm format` (검사만 할 때는 `pnpm format:check`)
 
-GraphQL 타입이나 리졸버를 바꾸면 서버가 켜질 때(`pnpm dev`, `pnpm test`) `packages/graphql/schema.graphql`이 갱신됩니다. 직접 고치지 않고 함께 커밋합니다.
+## 폴더별 규칙
 
-DB 스키마를 바꿀 때는 `packages/database`에서 아래 순서로 실행하고, 생성된 파일을 함께 커밋합니다.
+이 파일에는 레포 전체에 해당하는 규칙만 둡니다. 한 앱이나 패키지에만 해당하는 규칙은 그 폴더의 `AGENTS.md`에 적습니다.
 
-1. `src/prisma/contract.prisma` 수정
-2. `pnpm contract:emit` (타입 생성)
-3. `pnpm migration:plan --name 바꾼_내용` (마이그레이션 파일 생성. 이름은 영문)
-4. `pnpm db:migrate` (DB에 적용)
+- 폴더에서 작업하기 전에 그 폴더의 `AGENTS.md`를 먼저 읽습니다.
+  - [apps/web](apps/web/AGENTS.md), [apps/server](apps/server/AGENTS.md), [packages/database](packages/database/AGENTS.md)
+  - `apps/cron`은 앱을 만들 때 함께 추가합니다.
+- 같은 규칙을 루트와 폴더에 중복해서 적지 않습니다.
+- 폴더에 `AGENTS.md`를 만들 때는 내용이 `@AGENTS.md` 한 줄인 `CLAUDE.md`도 함께 만듭니다. Claude Code는 루트에 `CLAUDE.md`가 있으면 하위 폴더의 `AGENTS.md`를 바로 읽지 않습니다.
 
 ## 작업 전에 읽을 문서
 
