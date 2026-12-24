@@ -12,6 +12,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@tanstack/react-query": "5.108.9",
     "@vanilla-extract/css": "1.21.3",
     "next": "16.5.3",
     "react": "19.3.1",
