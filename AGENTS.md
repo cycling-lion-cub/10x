@@ -22,16 +22,15 @@
 - 린트: `pnpm lint`
 - 포맷: `pnpm format` (검사만 할 때는 `pnpm format:check`)
 
-Next.js 코드를 쓰기 전에 설치된 버전의 문서(`apps/web/node_modules/next/dist/docs/`)를 확인합니다.
+## 폴더별 규칙
 
-GraphQL 타입이나 리졸버를 바꾸면 서버가 켜질 때(`pnpm dev`, `pnpm test`) `packages/graphql/schema.graphql`이 갱신됩니다. 직접 고치지 않고 함께 커밋합니다.
+이 파일에는 레포 전체에 해당하는 규칙만 둡니다. 한 앱이나 패키지에만 해당하는 규칙은 그 폴더의 `AGENTS.md`에 적습니다.
 
-DB 스키마를 바꿀 때는 `packages/database`에서 아래 순서로 실행하고, 생성된 파일을 함께 커밋합니다.
-
-1. `src/prisma/contract.prisma` 수정
-2. `pnpm contract:emit` (타입 생성)
-3. `pnpm migration:plan --name 바꾼_내용` (마이그레이션 파일 생성. 이름은 영문)
-4. `pnpm db:migrate` (DB에 적용)
+- 폴더에서 작업하기 전에 그 폴더의 `AGENTS.md`를 먼저 읽습니다.
+  - [apps/web](apps/web/AGENTS.md), [apps/server](apps/server/AGENTS.md), [packages/database](packages/database/AGENTS.md)
+  - `apps/cron`은 앱을 만들 때 함께 추가합니다.
+- 같은 규칙을 루트와 폴더에 중복해서 적지 않습니다.
+- 폴더에 `AGENTS.md`를 만들 때는 내용이 `@AGENTS.md` 한 줄인 `CLAUDE.md`도 함께 만듭니다. Claude Code는 루트에 `CLAUDE.md`가 있으면 하위 폴더의 `AGENTS.md`를 바로 읽지 않습니다.
 
 ## 작업 전에 읽을 문서
 

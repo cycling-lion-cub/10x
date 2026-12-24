@@ -5,7 +5,7 @@ import type { NextConfig } from "next";
 const withVanillaExtract = createVanillaExtractPlugin();
 
 const nextConfig: NextConfig = {
-  // 에이전트 규칙은 레포 루트의 AGENTS.md 하나로 관리해서 자동 생성을 끕니다.
+  // 이 폴더의 AGENTS.md는 직접 관리해서 자동 생성을 끕니다.
   agentRules: false,
   experimental: { agentUpgrade: false },
 };
