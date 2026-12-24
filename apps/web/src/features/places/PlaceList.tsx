@@ -1,7 +1,7 @@
 "use client";
 
-import * as styles from "./place-list.css";
-import { usePlaces } from "./use-places";
+import * as styles from "./PlaceList.css";
+import { usePlaces } from "./usePlaces";
 
 export function PlaceList() {
   const {

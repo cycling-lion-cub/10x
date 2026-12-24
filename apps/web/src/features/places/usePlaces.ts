@@ -1,6 +1,6 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { type Lang, PlacesDocument } from "../graphql/generated/graphql";
-import { request } from "../graphql/request";
+import { type Lang, PlacesDocument } from "../../graphql/generated/graphql";
+import { request } from "../../graphql/request";
 
 /** 여행지 목록을 한 페이지씩 이어 받습니다. */
 export function usePlaces(lang: Lang) {

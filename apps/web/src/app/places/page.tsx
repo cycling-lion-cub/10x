@@ -1,4 +1,4 @@
-import { PlaceList } from "../../places/place-list";
+import { PlaceList } from "../../features/places/PlaceList";
 import * as styles from "./page.css";
 
 export default function PlacesPage() {
