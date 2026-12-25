@@ -5,19 +5,12 @@ import Link from "next/link";
 import { Card, CardList } from "../../components/Card";
 import { LoadError } from "../../components/LoadError";
 import { LoadMore } from "../../components/LoadMore";
-import type { EventStatus } from "../../graphql/generated/graphql";
 import { API_LANG } from "../../lang/lang";
+import { MESSAGES } from "../../lang/messages";
 import { useLang } from "../../lang/useLang";
 import * as styles from "./EventList.css";
 import { formatPeriod } from "./formatPeriod";
 import { useEvents } from "./useEvents";
-
-// 이름은 임시입니다.
-const STATUS_NAMES: Record<EventStatus, string> = {
-  ONGOING: "Ongoing",
-  UPCOMING: "Upcoming",
-  ENDED: "Ended",
-};
 
 export function EventList({
   search,
@@ -27,20 +20,21 @@ export function EventList({
   includeEnded: boolean;
 }) {
   const lang = useLang();
+  const messages = MESSAGES[lang];
   const query = useEvents(API_LANG[lang], search, includeEnded);
 
-  if (query.isPending) return <p>Loading events…</p>;
+  if (query.isPending) return <p>{messages.events.loading}</p>;
 
   // 한 번도 받지 못했을 때입니다. "더 보기"에서 실패하면 이미 받은 카드를 남깁니다.
-  if (!query.data) return <LoadError query={query} name="events" />;
+  if (!query.data) return <LoadError query={query} kind="events" />;
 
   const events = query.data.pages.flatMap((page) => page.events.edges);
 
   if (events.length === 0 && search) {
     return (
       <div role="status">
-        <p>No events match “{search}”, including ended events.</p>
-        <Link href={`/${lang}/events`}>Show all events</Link>
+        <p>{messages.events.noResults(search)}</p>
+        <Link href={`/${lang}/events`}>{messages.events.showAll}</Link>
       </div>
     );
   }
@@ -48,11 +42,11 @@ export function EventList({
   if (events.length === 0) {
     return (
       <div role="status">
-        <p>
-          {includeEnded ? "No events yet." : "No ongoing or upcoming events."}
-        </p>
+        <p>{includeEnded ? messages.events.empty : messages.noCurrentEvents}</p>
         {!includeEnded && (
-          <Link href={`/${lang}/events?ended=true`}>Show ended events</Link>
+          <Link href={`/${lang}/events?ended=true`}>
+            {messages.showEndedEvents}
+          </Link>
         )}
       </div>
     );
@@ -70,16 +64,18 @@ export function EventList({
           >
             <p className={styles.period}>
               {node.status === "ENDED" ? (
-                <span className={styles.endedTag}>{STATUS_NAMES.ENDED}</span>
+                <span className={styles.endedTag}>
+                  {messages.eventStatus.ENDED}
+                </span>
               ) : (
-                `${STATUS_NAMES[node.status]} ·`
+                `${messages.eventStatus[node.status]} ·`
               )}{" "}
-              {formatPeriod(node.startDate, node.endDate)}
+              {formatPeriod(lang, node.startDate, node.endDate)}
             </p>
           </Card>
         ))}
       </CardList>
-      <LoadMore query={query} name="events" />
+      <LoadMore query={query} kind="events" />
     </>
   );
 }

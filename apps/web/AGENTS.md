@@ -8,9 +8,10 @@ web(Next.js)에서 작업할 때만 해당하는 규칙입니다. 공통 규칙�
   - `app/`: 주소와 화면 틀. 기능 코드를 가져다 놓기만 합니다
   - `features/기능/`: 한 기능의 컴포넌트, 스타일, 데이터 훅, 쿼리. 예: `features/places/`
   - `components/`: 여러 기능이 함께 쓰는 UI. 처음 필요할 때 만듭니다
-  - `lang/`: 언어 목록과, 지금 주소의 언어를 읽는 훅
+  - `lang/`: 언어 목록, 지금 주소의 언어를 읽는 훅, 언어별 화면 문구
   - `graphql/`: 모든 기능이 함께 쓰는 요청 도구
 - 화면은 `app/[lang]/` 아래에 둡니다. 화면 안의 링크는 앞에 지금 언어를 붙입니다. 예: `/${lang}/places`. 새 화면을 만들면, 언어 없이 들어온 주소도 영어로 보내도록 `next.config.ts`의 `redirects`에 추가합니다.
+- 화면에 보이는 글자는 컴포넌트에 직접 쓰지 않고 `lang/messages/`의 `en.ts`와 `ko.ts`에 함께 추가합니다.
 - 여러 기능을 함께 보여 주는 화면은 그 화면의 폴더를 따로 만들어 가져다 씁니다. 예: `features/recommendation/`
 - 컴포넌트 파일은 컴포넌트 이름과 같게(`EventList.tsx`, `EventList.css.ts`), 훅 파일은 훅 이름과 같게(`usePlaces.ts`) 짓습니다. `app/`의 파일과 폴더는 소문자로 짓습니다.
 - GraphQL 쿼리는 쓰는 기능 폴더에 `.graphql` 파일로 두고, `src/graphql/request.ts`의 `request`로 보냅니다.

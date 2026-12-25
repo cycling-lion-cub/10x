@@ -1,6 +1,8 @@
 import { SearchForm } from "../../../components/SearchForm";
 import { EndedToggle } from "../../../features/events/EndedToggle";
 import { EventList } from "../../../features/events/EventList";
+import type { Lang } from "../../../lang/lang";
+import { MESSAGES } from "../../../lang/messages";
 import { main } from "../page.css";
 import * as styles from "./page.css";
 
@@ -16,9 +18,9 @@ export default async function EventsPage({
 
   return (
     <main className={main}>
-      <h1>Events</h1>
+      <h1>{MESSAGES[lang as Lang].tabs.events}</h1>
       <div className={styles.controls}>
-        <SearchForm path={`/${lang}/events`} name="events" search={search} />
+        <SearchForm path={`/${lang}/events`} kind="events" search={search} />
         {/* 검색은 항상 끝난 행사까지 찾으므로, 눌러도 달라지지 않는 체크박스를 숨깁니다. */}
         {!search && <EndedToggle checked={ended} />}
       </div>
