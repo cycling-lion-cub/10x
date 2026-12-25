@@ -61,7 +61,7 @@ TourAPI 유형 축제공연행사(15)를 저장합니다. 여행지의 칸에 �
 
 - 시작일, 종료일 (`eventstartdate`, `eventenddate`)
 - 홈페이지 (`homepage`), 문의 전화 (`tel`): 받은 그대로 저장합니다. 홈페이지에는 주소만 있기도 하고, 설명과 주소 여러 개가 섞여 있기도 합니다
-- 장소 (`eventplace`), 시간 (`playtime`), 요금 (`usetimefestival`), 프로그램 (`program`), 연령 제한 (`agelimit`), 소요 시간 (`spendtimefestival`): 아직 만들지 않았습니다. 이용 안내 수집을 만들 때 추가합니다. `usetimefestival`은 이름과 달리 요금입니다
+- 장소 (`eventplace`), 시간 (`playtime`), 요금 (`usetimefestival`), 프로그램 (`program`), 연령 제한 (`agelimit`), 소요 시간 (`spendtimefestival`): 받은 그대로 저장합니다. `usetimefestival`은 이름과 달리 요금입니다
 
 ### 여행지 번역, 행사 번역
 

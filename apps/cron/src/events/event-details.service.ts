@@ -1,11 +1,9 @@
 import { Injectable, Logger } from "@nestjs/common";
-import {
-  TourApiService,
-  type TourApiOverview,
-} from "../tour-api/tour-api.service.js";
+import { TourApiService } from "../tour-api/tour-api.service.js";
 import {
   EventDetailsRepository,
-  type EventOverview,
+  type DetailType,
+  type EventDetails,
 } from "./event-details.repository.js";
 
 /** 이만큼 이어서 실패하면 TourAPI 쪽 문제로 보고 멈춥니다. 임시 값입니다. */
@@ -20,49 +18,71 @@ export class EventDetailsService {
     private readonly eventDetailsRepository: EventDetailsRepository,
   ) {}
 
-  /** 저장된 행사 가운데 소개글을 받아야 하는 것만 하나씩 받아 저장합니다. */
-  async collect() {
-    const events = await this.eventDetailsRepository.findPending();
+  /** 소개글, 홈페이지, 문의 전화를 받아 저장합니다. */
+  collectOverviews() {
+    return this.collect("overview", "소개글", async (tourApiId) => {
+      const item = await this.tourApi.findOverview(tourApiId);
+      return {
+        overview: item?.overview || null,
+        homepage: item?.homepage || null,
+        phone: item?.tel || null,
+      };
+    });
+  }
+
+  /** 장소, 시간, 요금 같은 이용 안내를 받아 저장합니다. */
+  collectGuides() {
+    return this.collect("guide", "이용 안내", async (tourApiId) => {
+      const item = await this.tourApi.findEventGuide(tourApiId);
+      return {
+        venue: item?.eventplace || null,
+        hours: item?.playtime || null,
+        fee: item?.usetimefestival || null,
+        program: item?.program || null,
+        ageLimit: item?.agelimit || null,
+        duration: item?.spendtimefestival || null,
+      };
+    });
+  }
+
+  /** 저장된 행사 가운데 이 종류의 상세를 받아야 하는 것만 하나씩 받아 저장합니다. */
+  private async collect(
+    type: DetailType,
+    name: string,
+    fetchDetails: (tourApiId: string) => Promise<EventDetails>,
+  ) {
+    const events = await this.eventDetailsRepository.findPending(type);
     const result = { pending: events.length, saved: 0, failed: 0 };
     let failuresInARow = 0;
 
     for (const event of events) {
-      let overview: EventOverview;
+      let details: EventDetails;
       try {
-        overview = toOverview(await this.tourApi.findOverview(event.tourApiId));
+        details = await fetchDetails(event.tourApiId);
       } catch (error) {
         const { message } = error as Error;
-        await this.eventDetailsRepository.saveFailure(event, message);
+        await this.eventDetailsRepository.saveFailure(event, type, message);
         this.logger.warn(
-          `"${event.title}"(ID: ${event.tourApiId})의 소개글을 받지 못했습니다. ${message}`,
+          `"${event.title}"(ID: ${event.tourApiId})의 ${name}을(를) 받지 못했습니다. ${message}`,
         );
         result.failed++;
         // 하루 한도를 넘겼거나 TourAPI가 멈췄을 때 남은 행사를 모두 부르지 않게 합니다.
         if (++failuresInARow === MAX_FAILURES_IN_A_ROW) {
           throw new Error(
-            `행사 소개글을 ${MAX_FAILURES_IN_A_ROW}번 이어서 받지 못해 멈춥니다.`,
+            `행사 ${name}을(를) ${MAX_FAILURES_IN_A_ROW}번 이어서 받지 못해 멈춥니다.`,
             { cause: error },
           );
         }
         continue;
       }
-      await this.eventDetailsRepository.save(event, overview);
+      await this.eventDetailsRepository.save(event, type, details);
       result.saved++;
       failuresInARow = 0;
     }
 
     this.logger.log(
-      `행사 소개글 ${result.pending}건을 받을 차례입니다. 저장 ${result.saved}, 실패 ${result.failed}`,
+      `행사 ${name} ${result.pending}건을 받을 차례입니다. 저장 ${result.saved}, 실패 ${result.failed}`,
     );
     return result;
   }
-}
-
-/** 내용은 바꾸지 않고, 빈 값만 null로 바꿉니다. */
-function toOverview(item: TourApiOverview | null): EventOverview {
-  return {
-    overview: item?.overview || null,
-    homepage: item?.homepage || null,
-    phone: item?.tel || null,
-  };
 }

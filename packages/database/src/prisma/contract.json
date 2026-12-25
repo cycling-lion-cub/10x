@@ -35,6 +35,10 @@
               {
                 "name": "Overview",
                 "value": "overview"
+              },
+              {
+                "name": "Guide",
+                "value": "guide"
               }
             ]
           },
@@ -91,6 +95,13 @@
                   "kind": "scalar"
                 }
               },
+              "ageLimit": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "category1": {
                 "nullable": true,
                 "type": {
@@ -129,6 +140,13 @@
                   "kind": "scalar"
                 }
               },
+              "duration": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "endDate": {
                 "nullable": true,
                 "type": {
@@ -136,7 +154,21 @@
                   "kind": "scalar"
                 }
               },
+              "fee": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "homepage": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "hours": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
@@ -205,6 +237,13 @@
                   "kind": "scalar"
                 }
               },
+              "program": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "regionCode": {
                 "nullable": true,
                 "type": {
@@ -260,6 +299,13 @@
                   }
                 }
               },
+              "venue": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "zipcode": {
                 "nullable": true,
                 "type": {
@@ -308,6 +354,9 @@
                 "addressDetail": {
                   "column": "addressDetail"
                 },
+                "ageLimit": {
+                  "column": "ageLimit"
+                },
                 "category1": {
                   "column": "category1"
                 },
@@ -323,11 +372,20 @@
                 "districtCode": {
                   "column": "districtCode"
                 },
+                "duration": {
+                  "column": "duration"
+                },
                 "endDate": {
                   "column": "endDate"
                 },
+                "fee": {
+                  "column": "fee"
+                },
                 "homepage": {
                   "column": "homepage"
+                },
+                "hours": {
+                  "column": "hours"
                 },
                 "id": {
                   "column": "id"
@@ -353,6 +411,9 @@
                 "phone": {
                   "column": "phone"
                 },
+                "program": {
+                  "column": "program"
+                },
                 "regionCode": {
                   "column": "regionCode"
                 },
@@ -373,6 +434,9 @@
                 },
                 "updatedAt": {
                   "column": "updatedAt"
+                },
+                "venue": {
+                  "column": "venue"
                 },
                 "zipcode": {
                   "column": "zipcode"
@@ -972,6 +1036,11 @@
                   "dataType": "pg/text",
                   "nullable": true
                 },
+                "ageLimit": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
                 "category1": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -1004,12 +1073,27 @@
                   "dataType": "pg/text",
                   "nullable": true
                 },
+                "duration": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
                 "endDate": {
                   "codecId": "pg/date-string@1",
                   "dataType": "pg/date",
                   "nullable": true
                 },
+                "fee": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
                 "homepage": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "hours": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": true
@@ -1064,6 +1148,11 @@
                   "dataType": "pg/text",
                   "nullable": true
                 },
+                "program": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
                 "regionCode": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -1105,6 +1194,11 @@
                     "precision": 3
                   }
                 },
+                "venue": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
                 "zipcode": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -1129,8 +1223,8 @@
             "EventDetailStatus": {
               "checks": [
                 {
-                  "expression": "\"type\" IN ('overview')",
-                  "name": "EventDetailStatus_type_check_579c43f2",
+                  "expression": "\"type\" IN ('overview', 'guide')",
+                  "name": "EventDetailStatus_type_check_f0f37af6",
                   "prefix": "EventDetailStatus_type_check"
                 }
               ],
@@ -1574,7 +1668,8 @@
             "DetailType": {
               "kind": "valueSet",
               "values": [
-                "overview"
+                "overview",
+                "guide"
               ]
             },
             "ImageLicense": {
@@ -1603,7 +1698,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "858fb1f18bbfa9edc962b025b7c9009eb25d08d196d42403b2967567f1f5086f"
+    "storageHash": "861c2fafb999825263649dd10b7616351f68276ee31e2fb0445e8b4ea4c5ed44"
   },
   "execution": {
     "executionHash": "5a4b699e3f50338f92de5745b68579b5a18abfd91ffe666eacff4d3dd9e54a08",
