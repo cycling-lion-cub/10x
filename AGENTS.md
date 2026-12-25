@@ -4,7 +4,7 @@
 
 ## 현재 단계
 
-골격을 만드는 단계입니다. 지금은 `apps/web`(Next.js, 위쪽 탭, 여행지 목록·검색 화면 `/places`, 행사 목록·검색 화면 `/events`. 추천 화면은 제목만 있음), `apps/server`(NestJS, GraphQL), `apps/cron`(NestJS, 행사 목록 수집), `packages/database`(Prisma 8, 여행지와 행사, 각각의 번역 테이블), `packages/graphql`(자동 생성된 스키마)이 있습니다. API는 여행지와 행사의 목록·검색을 맡는 `places`, `events` 쿼리이고, 영어(기본)와 국문으로 응답합니다.
+골격을 만드는 단계입니다. 지금은 `apps/web`(Next.js, 위쪽 탭, 여행지 목록·검색 화면 `/places`, 행사 목록·검색 화면 `/events`. 추천 화면은 제목만 있음), `apps/server`(NestJS, GraphQL), `apps/cron`(NestJS, 여행지와 행사의 목록 수집), `packages/database`(Prisma 8, 여행지와 행사, 각각의 번역 테이블), `packages/graphql`(자동 생성된 스키마)이 있습니다. API는 여행지와 행사의 목록·검색을 맡는 `places`, `events` 쿼리이고, 영어(기본)와 국문으로 응답합니다.
 앱이나 패키지가 추가되면 이 항목과 실행 명령어를 갱신합니다.
 
 ## 실행 명령어
@@ -15,7 +15,7 @@
 - 환경변수: `.env.example`을 `.env`로 복사한 뒤 값을 채웁니다
 - 로컬 DB 켜기: `docker compose up -d --wait` (주소는 `localhost:5434`)
 - 마이그레이션 적용: `pnpm db:migrate`
-- TourAPI 수집: `pnpm collect` (행사 목록을 받아 로컬 DB에 저장합니다. 실제 TourAPI를 부릅니다)
+- TourAPI 수집: `pnpm collect` (여행지와 행사의 목록을 받아 로컬 DB에 저장합니다. 실제 TourAPI를 부릅니다)
 - 개발 서버: `pnpm dev` (web은 http://localhost:3000, server는 http://localhost:4000, 확인 주소는 `/health`, GraphQL 시험 화면은 `/graphql`)
 - 빌드: `pnpm build` (타입 검사 포함)
 - 타입 검사: `pnpm check-types`

@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common";
+import { findChanges } from "../contents/find-changes.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import type { CollectedEvent } from "./to-event.js";
 
@@ -18,28 +19,12 @@ export class EventsRepository {
       )
         .select("tourApiId", "tourApiModifiedAt")
         .all();
-      const savedTimes = new Map(
-        saved.map((event) => [
-          event.tourApiId,
-          event.tourApiModifiedAt.getTime(),
-        ]),
-      );
+      const { added, updated } = findChanges(events, saved);
 
-      const result = { added: 0, updated: 0, unchanged: 0 };
-      for (const event of events) {
-        const savedTime = savedTimes.get(event.tourApiId);
-        if (savedTime === undefined) {
-          await Event.create(event);
-          result.added++;
-        } else if (savedTime !== event.tourApiModifiedAt.getTime()) {
-          const { tourApiId, ...changes } = event;
-          await Event.where({ tourApiId }).updateFirst(changes);
-          result.updated++;
-        } else {
-          result.unchanged++;
-        }
-      }
-      return result;
+      for (const event of added) await Event.create(event);
+      for (const { tourApiId, ...changes } of updated)
+        await Event.where({ tourApiId }).updateFirst(changes);
+      return { added: added.length, updated: updated.length };
     });
   }
 }
