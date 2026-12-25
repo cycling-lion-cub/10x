@@ -1,5 +1,6 @@
 "use client";
 
+import { PlaceImage } from "./PlaceImage";
 import * as styles from "./PlaceList.css";
 import { usePlaces } from "./usePlaces";
 
@@ -36,8 +37,11 @@ export function PlaceList() {
       <ul className={styles.list}>
         {places.map(({ node }) => (
           <li key={node.id} className={styles.card}>
-            <h2 className={styles.title}>{node.title}</h2>
-            {node.address && <p className={styles.address}>{node.address}</p>}
+            <PlaceImage url={node.thumbnailUrl} />
+            <div className={styles.content}>
+              <h2 className={styles.title}>{node.title}</h2>
+              {node.address && <p className={styles.address}>{node.address}</p>}
+            </div>
           </li>
         ))}
       </ul>
