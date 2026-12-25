@@ -33,6 +33,13 @@ export type TourApiEvent = TourApiContent & {
   eventenddate: string;
 };
 
+/** 콘텐츠 하나의 소개글 응답에서 저장하는 칸입니다. */
+export type TourApiOverview = {
+  overview: string;
+  homepage: string;
+  tel: string;
+};
+
 /** TourAPI의 콘텐츠 유형 번호입니다. */
 export const CONTENT_TYPE = { attraction: "12", culture: "14" } as const;
 export type PlaceType = keyof typeof CONTENT_TYPE;
@@ -71,6 +78,14 @@ export class TourApiService {
     });
   }
 
+  /** 콘텐츠 하나의 소개글을 받습니다. TourAPI에 내용이 없으면 null입니다. */
+  async findOverview(tourApiId: string): Promise<TourApiOverview | null> {
+    const body = await this.request<TourApiOverview>("detailCommon2", {
+      contentId: tourApiId,
+    });
+    return toItems(body)[0] ?? null;
+  }
+
   /**
    * 마지막 페이지까지 이어 받으면서, 한 페이지를 받을 때마다 넘겨줍니다.
    * 양이 많아도 받은 만큼씩 저장할 수 있게 하기 위해서입니다.
@@ -81,14 +96,14 @@ export class TourApiService {
   ): AsyncGenerator<Item[]> {
     let received = 0;
     for (let pageNo = 1; ; pageNo++) {
-      const body = await this.fetchPage<Item>(operation, {
+      const body = await this.request<Item>(operation, {
         ...params,
         // 순서를 제목순으로 고정해, 페이지 사이에 항목이 겹치거나 빠지지 않게 합니다.
         arrange: "A",
         numOfRows: String(PAGE_SIZE),
         pageNo: String(pageNo),
       });
-      const page = body.items === "" ? [] : body.items.item;
+      const page = toItems(body);
       if (page.length === 0) return;
       yield page;
       received += page.length;
@@ -96,7 +111,7 @@ export class TourApiService {
     }
   }
 
-  private async fetchPage<Item>(
+  private async request<Item>(
     operation: string,
     params: Record<string, string>,
   ): Promise<TourApiBody<Item>> {
@@ -122,6 +137,10 @@ export class TourApiService {
     }
     return result.body;
   }
+}
+
+function toItems<Item>({ items }: TourApiBody<Item>): Item[] {
+  return items === "" ? [] : items.item;
 }
 
 function parseJson(text: string) {
