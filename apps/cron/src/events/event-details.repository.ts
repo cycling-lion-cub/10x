@@ -1,11 +1,24 @@
 import { Injectable } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service.js";
 
-export type EventOverview = {
-  overview: string | null;
-  homepage: string | null;
-  phone: string | null;
-};
+/** 상세의 종류입니다. 종류마다 TourAPI를 따로 부르고, 받았는지도 따로 기록합니다. */
+export type DetailType = "overview" | "guide";
+
+/** 상세에서 받아 행사에 저장하는 칸입니다. */
+export type EventDetails = Partial<
+  Record<
+    | "overview"
+    | "homepage"
+    | "phone"
+    | "venue"
+    | "hours"
+    | "fee"
+    | "program"
+    | "ageLimit"
+    | "duration",
+    string | null
+  >
+>;
 
 export type PendingEvent = {
   id: string;
@@ -20,8 +33,8 @@ export type PendingEvent = {
 export class EventDetailsRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  /** 소개글을 아직 받지 않았거나, 받은 뒤에 TourAPI에서 내용이 바뀐 행사를 찾습니다. */
-  async findPending(): Promise<PendingEvent[]> {
+  /** 이 종류의 상세를 아직 받지 않았거나, 받은 뒤에 TourAPI에서 내용이 바뀐 행사를 찾습니다. */
+  async findPending(type: DetailType): Promise<PendingEvent[]> {
     const { Event, EventDetailStatus } = this.prisma.db.orm.public;
     const events = await Event.select(
       "id",
@@ -31,7 +44,7 @@ export class EventDetailsRepository {
     )
       .orderBy((event) => event.id.asc())
       .all();
-    const statuses = await EventDetailStatus.where({ type: "overview" })
+    const statuses = await EventDetailStatus.where({ type })
       .select("eventId", "sourceModifiedAt", "failureCount")
       .all();
     const statusOf = new Map(
@@ -50,8 +63,8 @@ export class EventDetailsRepository {
       }));
   }
 
-  /** 소개글과 "받음" 기록을 함께 저장합니다. 중간에 실패하면 둘 다 저장하지 않습니다. */
-  async save(event: PendingEvent, overview: EventOverview) {
+  /** 상세와 "받음" 기록을 함께 저장합니다. 중간에 실패하면 둘 다 저장하지 않습니다. */
+  async save(event: PendingEvent, type: DetailType, details: EventDetails) {
     const received = {
       collectedAt: new Date(),
       sourceModifiedAt: event.tourApiModifiedAt,
@@ -60,19 +73,19 @@ export class EventDetailsRepository {
     };
     await this.prisma.db.transaction(async (tx) => {
       const { Event, EventDetailStatus } = tx.orm.public;
-      await Event.where({ id: event.id }).updateFirst(overview);
+      await Event.where({ id: event.id }).updateFirst(details);
       await EventDetailStatus.upsert({
-        create: { eventId: event.id, type: "overview", ...received },
+        create: { eventId: event.id, type, ...received },
         update: received,
       });
     });
   }
 
-  /** 실패를 기록합니다. 전에 받은 소개글과 받은 시각은 그대로 둡니다. */
-  async saveFailure(event: PendingEvent, lastError: string) {
+  /** 실패를 기록합니다. 전에 받은 상세와 받은 시각은 그대로 둡니다. */
+  async saveFailure(event: PendingEvent, type: DetailType, lastError: string) {
     const failed = { failureCount: event.failureCount + 1, lastError };
     await this.prisma.db.orm.public.EventDetailStatus.upsert({
-      create: { eventId: event.id, type: "overview", ...failed },
+      create: { eventId: event.id, type, ...failed },
       update: failed,
     });
   }

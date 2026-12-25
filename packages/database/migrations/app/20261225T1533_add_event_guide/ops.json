@@ -1,0 +1,459 @@
+[
+  {
+    "id": "dropCheckConstraint.EventDetailStatus.EventDetailStatus_type_check_579c43f2",
+    "label": "Drop check constraint \"EventDetailStatus_type_check_579c43f2\" on \"EventDetailStatus\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "EventDetailStatus_type_check_579c43f2",
+        "table": "EventDetailStatus"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"EventDetailStatus_type_check_579c43f2\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "EventDetailStatus_type_check_579c43f2",
+          "public",
+          "\"public\".\"EventDetailStatus\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"EventDetailStatus_type_check_579c43f2\" on \"EventDetailStatus\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop check constraint \"EventDetailStatus_type_check_579c43f2\"",
+        "sql": "ALTER TABLE \"public\".\"EventDetailStatus\" DROP CONSTRAINT \"EventDetailStatus_type_check_579c43f2\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"EventDetailStatus_type_check_579c43f2\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "EventDetailStatus_type_check_579c43f2",
+          "public",
+          "\"public\".\"EventDetailStatus\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"EventDetailStatus_type_check_579c43f2\" on \"EventDetailStatus\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "column.public.Event.ageLimit",
+    "label": "Add column \"ageLimit\" to \"Event\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "ageLimit",
+        "table": "Event"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"ageLimit\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Event",
+          "ageLimit"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"ageLimit\" on \"Event\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"ageLimit\"",
+        "sql": "ALTER TABLE \"public\".\"Event\" ADD COLUMN \"ageLimit\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"ageLimit\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Event",
+          "ageLimit"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"ageLimit\" on \"Event\""
+        }
+      },
+      {
+        "description": "verify column \"ageLimit\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Event",
+          "ageLimit",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Event.duration",
+    "label": "Add column \"duration\" to \"Event\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "duration",
+        "table": "Event"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"duration\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Event",
+          "duration"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"duration\" on \"Event\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"duration\"",
+        "sql": "ALTER TABLE \"public\".\"Event\" ADD COLUMN \"duration\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"duration\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Event",
+          "duration"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"duration\" on \"Event\""
+        }
+      },
+      {
+        "description": "verify column \"duration\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Event",
+          "duration",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Event.fee",
+    "label": "Add column \"fee\" to \"Event\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "fee",
+        "table": "Event"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"fee\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Event",
+          "fee"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"fee\" on \"Event\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"fee\"",
+        "sql": "ALTER TABLE \"public\".\"Event\" ADD COLUMN \"fee\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"fee\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Event",
+          "fee"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"fee\" on \"Event\""
+        }
+      },
+      {
+        "description": "verify column \"fee\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Event",
+          "fee",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Event.hours",
+    "label": "Add column \"hours\" to \"Event\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "hours",
+        "table": "Event"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"hours\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Event",
+          "hours"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"hours\" on \"Event\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"hours\"",
+        "sql": "ALTER TABLE \"public\".\"Event\" ADD COLUMN \"hours\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"hours\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Event",
+          "hours"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"hours\" on \"Event\""
+        }
+      },
+      {
+        "description": "verify column \"hours\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Event",
+          "hours",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Event.program",
+    "label": "Add column \"program\" to \"Event\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "program",
+        "table": "Event"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"program\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Event",
+          "program"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"program\" on \"Event\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"program\"",
+        "sql": "ALTER TABLE \"public\".\"Event\" ADD COLUMN \"program\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"program\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Event",
+          "program"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"program\" on \"Event\""
+        }
+      },
+      {
+        "description": "verify column \"program\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Event",
+          "program",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Event.venue",
+    "label": "Add column \"venue\" to \"Event\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "venue",
+        "table": "Event"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"venue\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Event",
+          "venue"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"venue\" on \"Event\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"venue\"",
+        "sql": "ALTER TABLE \"public\".\"Event\" ADD COLUMN \"venue\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"venue\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Event",
+          "venue"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"venue\" on \"Event\""
+        }
+      },
+      {
+        "description": "verify column \"venue\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Event",
+          "venue",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "checkConstraint.EventDetailStatus.EventDetailStatus_type_check_f0f37af6",
+    "label": "Add check constraint \"EventDetailStatus_type_check_f0f37af6\" on \"EventDetailStatus\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "EventDetailStatus_type_check_f0f37af6",
+        "table": "EventDetailStatus"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"EventDetailStatus_type_check_f0f37af6\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "EventDetailStatus_type_check_f0f37af6",
+          "public",
+          "\"public\".\"EventDetailStatus\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"EventDetailStatus_type_check_f0f37af6\" on \"EventDetailStatus\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add check constraint \"EventDetailStatus_type_check_f0f37af6\"",
+        "sql": "ALTER TABLE \"public\".\"EventDetailStatus\" ADD CONSTRAINT \"EventDetailStatus_type_check_f0f37af6\" CHECK (\"type\" IN ('overview', 'guide'))"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify check constraint \"EventDetailStatus_type_check_f0f37af6\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4)) AS \"result\"",
+        "params": [
+          "EventDetailStatus_type_check_f0f37af6",
+          "public",
+          "\"public\".\"EventDetailStatus\"",
+          "c"
+        ]
+      }
+    ]
+  }
+]

@@ -24,7 +24,7 @@ beforeAll(async () => {
 afterAll(() => app.close());
 
 const db = () => app.get(PrismaService).db.orm.public;
-const collect = () => app.get(EventDetailsService).collect();
+const collect = () => app.get(EventDetailsService).collectOverviews();
 const savedEvent = (tourApiId: string) =>
   db().Event.where({ tourApiId }).first();
 const statuses = () => db().EventDetailStatus.all();
@@ -189,4 +189,41 @@ it("세 번 이어서 실패하면 남은 행사를 부르지 않고 멈춘다",
 
   await expect(collect()).rejects.toThrow("이어서");
   expect(urls).toHaveLength(3);
+});
+
+it("이용 안내를 받은 그대로 저장하고, 소개글과 따로 기록한다", async () => {
+  await addEvent("1");
+  respond({ 1: detail("하나") });
+  await collect();
+
+  const urls = respond({
+    1: ok({
+      eventplace: "청계광장",
+      playtime: "14:00 / 17:00",
+      usetimefestival: "- 성인 12,000원- 유아 무료",
+      program: "1. 공연\n2. 체험",
+      agelimit: "전 연령",
+      spendtimefestival: "",
+    }),
+  });
+  const collectGuides = () => app.get(EventDetailsService).collectGuides();
+  expect(await collectGuides()).toEqual({ pending: 1, saved: 1, failed: 0 });
+
+  expect(urls).toHaveLength(1);
+  expect(urls[0]!.pathname).toMatch(/\/detailIntro2$/);
+  expect(urls[0]!.searchParams.get("contentTypeId")).toBe("15");
+  expect(await savedEvent("1")).toMatchObject({
+    overview: "하나",
+    venue: "청계광장",
+    hours: "14:00 / 17:00",
+    fee: "- 성인 12,000원- 유아 무료",
+    program: "1. 공연\n2. 체험",
+    ageLimit: "전 연령",
+    duration: null,
+  });
+  expect((await statuses()).map(({ type }) => type).sort()).toEqual([
+    "guide",
+    "overview",
+  ]);
+  expect(await collectGuides()).toEqual({ pending: 0, saved: 0, failed: 0 });
 });

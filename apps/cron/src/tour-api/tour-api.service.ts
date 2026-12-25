@@ -40,9 +40,24 @@ export type TourApiOverview = {
   tel: string;
 };
 
+/** 행사 하나의 이용 안내 응답에서 저장하는 칸입니다. */
+export type TourApiEventGuide = {
+  eventplace: string;
+  playtime: string;
+  /** 이름과 달리 요금입니다. */
+  usetimefestival: string;
+  program: string;
+  agelimit: string;
+  spendtimefestival: string;
+};
+
 /** TourAPI의 콘텐츠 유형 번호입니다. */
-export const CONTENT_TYPE = { attraction: "12", culture: "14" } as const;
-export type PlaceType = keyof typeof CONTENT_TYPE;
+export const CONTENT_TYPE = {
+  attraction: "12",
+  culture: "14",
+  event: "15",
+} as const;
+export type PlaceType = "attraction" | "culture";
 
 type TourApiBody<Item> = {
   totalCount: number;
@@ -82,6 +97,15 @@ export class TourApiService {
   async findOverview(tourApiId: string): Promise<TourApiOverview | null> {
     const body = await this.request<TourApiOverview>("detailCommon2", {
       contentId: tourApiId,
+    });
+    return toItems(body)[0] ?? null;
+  }
+
+  /** 행사 하나의 장소, 시간, 요금 같은 이용 안내를 받습니다. TourAPI에 내용이 없으면 null입니다. */
+  async findEventGuide(tourApiId: string): Promise<TourApiEventGuide | null> {
+    const body = await this.request<TourApiEventGuide>("detailIntro2", {
+      contentId: tourApiId,
+      contentTypeId: CONTENT_TYPE.event,
     });
     return toItems(body)[0] ?? null;
   }

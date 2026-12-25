@@ -11,7 +11,8 @@ try {
   await app.get(EventsService).collect();
   await app.get(PlacesService).collect("attraction");
   await app.get(PlacesService).collect("culture");
-  await app.get(EventDetailsService).collect();
+  await app.get(EventDetailsService).collectOverviews();
+  await app.get(EventDetailsService).collectGuides();
 } catch (error) {
   new Logger("cron").error("수집에 실패했습니다.", error);
   process.exitCode = 1;
