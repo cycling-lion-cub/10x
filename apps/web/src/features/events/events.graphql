@@ -1,5 +1,15 @@
-query Events($lang: Lang!, $after: String, $includeEnded: Boolean!) {
-  events(lang: $lang, after: $after, includeEnded: $includeEnded) {
+query Events(
+  $lang: Lang!
+  $after: String
+  $search: String
+  $includeEnded: Boolean!
+) {
+  events(
+    lang: $lang
+    after: $after
+    search: $search
+    includeEnded: $includeEnded
+  ) {
     edges {
       node {
         id

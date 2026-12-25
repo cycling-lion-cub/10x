@@ -4,10 +4,20 @@ import Form from "next/form";
 import { useRouter } from "next/navigation";
 import type { SubmitEvent } from "react";
 
-import * as styles from "./PlaceSearch.css";
+import * as styles from "./SearchForm.css";
 
-/** 검색하면 검색어를 주소에 붙입니다. 예: /places?search=palace */
-export function PlaceSearch({ search }: { search: string }) {
+/** 여행지와 행사가 함께 쓰는 검색창입니다. 검색하면 검색어를 주소에 붙입니다. 예: /places?search=palace */
+export function SearchForm({
+  path,
+  name,
+  search,
+}: {
+  /** 검색 결과를 보여 줄 주소. 예: /places */
+  path: string;
+  /** 안내 문구에 들어갈 이름. 예: places */
+  name: string;
+  search: string;
+}) {
   const router = useRouter();
 
   // 검색어가 비어 있으면 주소에 search를 붙이지 않고 전체 목록으로 갑니다.
@@ -17,12 +27,12 @@ export function PlaceSearch({ search }: { search: string }) {
 
     event.preventDefault();
     input.value = "";
-    router.push("/places");
+    router.push(path);
   }
 
   return (
     <Form
-      action="/places"
+      action={path}
       role="search"
       className={styles.form}
       onSubmit={handleSubmit}
@@ -33,8 +43,8 @@ export function PlaceSearch({ search }: { search: string }) {
         className={styles.input}
         type="search"
         name="search"
-        aria-label="Search places by name"
-        placeholder="Search places"
+        aria-label={`Search ${name} by name`}
+        placeholder={`Search ${name}`}
         defaultValue={search}
       />
       <button type="submit">Search</button>

@@ -1,5 +1,5 @@
+import { SearchForm } from "../../components/SearchForm";
 import { PlaceList } from "../../features/places/PlaceList";
-import { PlaceSearch } from "../../features/places/PlaceSearch";
 import * as styles from "./page.css";
 
 export default async function PlacesPage({
@@ -11,7 +11,9 @@ export default async function PlacesPage({
   return (
     <main className={styles.main}>
       <h1>Places</h1>
-      <PlaceSearch search={search} />
+      <div className={styles.search}>
+        <SearchForm path="/places" name="places" search={search} />
+      </div>
       <PlaceList search={search} />
     </main>
   );
