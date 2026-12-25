@@ -39,6 +39,12 @@ export const en = {
   eventStatus: { ONGOING: "Ongoing", UPCOMING: "Upcoming", ENDED: "Ended" },
   eventDetail: {
     notFound: "We couldn’t find this event.",
+    photos: "Photos",
+    photoAlt: (title: string, number: number) => `${title}, photo ${number}`,
+    previousPhoto: "Previous photo",
+    nextPhoto: "Next photo",
+    showAllPhotos: "Show all photos",
+    close: "Close",
     info: "Details",
     venue: "Venue",
     hours: "Hours",

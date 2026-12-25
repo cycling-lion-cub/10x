@@ -1,8 +1,6 @@
 import { style } from "@vanilla-extract/css";
 
 // 디자인 시스템을 정하기 전의 임시 모양입니다.
-export const image = style({ maxWidth: 720 });
-
 export const title = style({ margin: "8px 0 0" });
 
 export const info = style({

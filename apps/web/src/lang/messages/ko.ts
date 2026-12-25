@@ -41,6 +41,12 @@ export const ko: Messages = {
   eventStatus: { ONGOING: "진행 중", UPCOMING: "예정", ENDED: "종료" },
   eventDetail: {
     notFound: "행사 정보를 찾을 수 없습니다.",
+    photos: "사진",
+    photoAlt: (title, number) => `${title} 사진 ${number}`,
+    previousPhoto: "이전 사진",
+    nextPhoto: "다음 사진",
+    showAllPhotos: "사진 모두 보기",
+    close: "닫기",
     info: "이용 안내",
     venue: "장소",
     hours: "시간",
