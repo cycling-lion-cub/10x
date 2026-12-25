@@ -1,11 +1,23 @@
-import { Args, Int, Query, Resolver } from "@nestjs/graphql";
+import { Args, ID, Int, Query, Resolver } from "@nestjs/graphql";
 import { Lang } from "../graphql/lang.js";
-import { EventConnection } from "./events.model.js";
+import { EventConnection, EventDetail } from "./events.model.js";
 import { EventsService } from "./events.service.js";
 
 @Resolver()
 export class EventsResolver {
   constructor(private readonly eventsService: EventsService) {}
+
+  @Query(() => EventDetail, {
+    nullable: true,
+    description:
+      "행사 상세. 없거나 공개되지 않은 행사, 고른 언어의 번역이 없는 행사는 null입니다",
+  })
+  event(
+    @Args("id", { type: () => ID }) id: string,
+    @Args("lang", { type: () => Lang, defaultValue: Lang.EN }) lang: Lang,
+  ): Promise<EventDetail | null> {
+    return this.eventsService.findOne(id, lang);
+  }
 
   @Query(() => EventConnection, { description: "공개된 행사 목록" })
   events(
