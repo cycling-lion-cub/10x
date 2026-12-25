@@ -6,13 +6,13 @@ import type { SubmitEvent } from "react";
 
 import * as styles from "./SearchForm.css";
 
-/** 여행지와 행사가 함께 쓰는 검색창입니다. 검색하면 검색어를 주소에 붙입니다. 예: /places?search=palace */
+/** 여행지와 행사가 함께 쓰는 검색창입니다. 검색하면 검색어를 주소에 붙입니다. 예: /en/places?search=palace */
 export function SearchForm({
   path,
   name,
   search,
 }: {
-  /** 검색 결과를 보여 줄 주소. 예: /places */
+  /** 검색 결과를 보여 줄 주소. 예: /en/places */
   path: string;
   /** 안내 문구에 들어갈 이름. 예: places */
   name: string;

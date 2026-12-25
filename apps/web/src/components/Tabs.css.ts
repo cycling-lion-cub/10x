@@ -4,9 +4,9 @@ import { style } from "@vanilla-extract/css";
 export const nav = style({
   display: "flex",
   gap: 16,
-  maxWidth: 1080,
-  margin: "0 auto",
-  padding: "16px 24px",
+  flex: 1,
+  // 화면이 좁으면 탭만 옆으로 밀어서 봅니다.
+  minWidth: 0,
   overflowX: "auto",
 });
 

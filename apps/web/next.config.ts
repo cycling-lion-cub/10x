@@ -11,6 +11,16 @@ const nextConfig: NextConfig = {
   rewrites: async () => [
     { source: "/graphql", destination: `${serverUrl}/graphql` },
   ],
+  // 언어가 없는 주소는 영어 화면으로 보냅니다. 브라우저의 언어를 보고 추측하지 않습니다.
+  // 이동 기록이 브라우저에 영구히 남지 않게 permanent를 끕니다.
+  redirects: async () => [
+    { source: "/", destination: "/en", permanent: false },
+    {
+      source: "/:page(places|events|companions)",
+      destination: "/en/:page",
+      permanent: false,
+    },
+  ],
   // 이 폴더의 AGENTS.md는 직접 관리해서 자동 생성을 끕니다.
   agentRules: false,
   experimental: { agentUpgrade: false },

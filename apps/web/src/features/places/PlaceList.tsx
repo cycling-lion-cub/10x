@@ -5,10 +5,13 @@ import Link from "next/link";
 import { Card, CardList } from "../../components/Card";
 import { LoadError } from "../../components/LoadError";
 import { LoadMore } from "../../components/LoadMore";
+import { API_LANG } from "../../lang/lang";
+import { useLang } from "../../lang/useLang";
 import { usePlaces } from "./usePlaces";
 
 export function PlaceList({ search }: { search: string }) {
-  const query = usePlaces("EN", search);
+  const lang = useLang();
+  const query = usePlaces(API_LANG[lang], search);
 
   if (query.isPending) return <p>Loading places…</p>;
 
@@ -21,7 +24,7 @@ export function PlaceList({ search }: { search: string }) {
     return (
       <div role="status">
         <p>{search ? `No places match “${search}”.` : "No places yet."}</p>
-        {search && <Link href="/places">Show all places</Link>}
+        {search && <Link href={`/${lang}/places`}>Show all places</Link>}
       </div>
     );
   }
