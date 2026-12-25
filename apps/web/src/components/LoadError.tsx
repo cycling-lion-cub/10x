@@ -1,23 +1,28 @@
 import type { UseInfiniteQueryResult } from "@tanstack/react-query";
 
+import { MESSAGES } from "../lang/messages";
+import { useLang } from "../lang/useLang";
+
 /** 목록을 한 번도 받지 못했을 때의 안내와 다시 시도 버튼입니다. */
 export function LoadError({
   query,
-  name,
+  kind,
 }: {
   query: UseInfiniteQueryResult;
-  /** 안내 문구에 들어갈 이름. 예: places */
-  name: string;
+  /** 어느 목록의 문구를 쓸지 정합니다. */
+  kind: "places" | "events";
 }) {
+  const messages = MESSAGES[useLang()];
+
   return (
     <div role="alert">
-      <p>We couldn’t load the {name}.</p>
+      <p>{messages[kind].loadError}</p>
       <button
         type="button"
         disabled={query.isFetching}
         onClick={() => query.refetch()}
       >
-        Try again
+        {messages.tryAgain}
       </button>
     </div>
   );

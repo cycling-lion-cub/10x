@@ -4,16 +4,17 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 
+import { MESSAGES } from "../lang/messages";
 import { useLang } from "../lang/useLang";
 import * as styles from "./Tabs.css";
 
-// 이름과 주소는 임시입니다. 주소 앞에 언어가 붙습니다. 예: /en/places
+// 주소는 임시입니다. 주소 앞에 언어가 붙습니다. 예: /en/places
 const TABS = [
-  { name: "Recommended", path: "", searchable: false },
-  { name: "Places", path: "/places", searchable: true },
-  { name: "Events", path: "/events", searchable: true },
-  { name: "Companions", path: "/companions", searchable: false },
-];
+  { name: "recommended", path: "", searchable: false },
+  { name: "places", path: "/places", searchable: true },
+  { name: "events", path: "/events", searchable: true },
+  { name: "companions", path: "/companions", searchable: false },
+] as const;
 
 /** 화면을 고르는 탭입니다. */
 export function Tabs() {
@@ -32,9 +33,10 @@ function TabLinksWithSearch() {
 function TabLinks({ search }: { search: string | null }) {
   const lang = useLang();
   const pathname = usePathname();
+  const messages = MESSAGES[lang].tabs;
 
   return (
-    <nav className={styles.nav} aria-label="Main">
+    <nav className={styles.nav} aria-label={messages.label}>
       {TABS.map(({ name, path, searchable }) => {
         const pathWithLang = `/${lang}${path}`;
         return (
@@ -49,7 +51,7 @@ function TabLinks({ search }: { search: string | null }) {
             }
             aria-current={pathname === pathWithLang ? "page" : undefined}
           >
-            {name}
+            {messages[name]}
           </Link>
         );
       })}

@@ -1,5 +1,7 @@
 import { SearchForm } from "../../../components/SearchForm";
 import { PlaceList } from "../../../features/places/PlaceList";
+import type { Lang } from "../../../lang/lang";
+import { MESSAGES } from "../../../lang/messages";
 import * as styles from "./page.css";
 
 export default async function PlacesPage({
@@ -12,9 +14,9 @@ export default async function PlacesPage({
 
   return (
     <main className={styles.main}>
-      <h1>Places</h1>
+      <h1>{MESSAGES[lang as Lang].tabs.places}</h1>
       <div className={styles.search}>
-        <SearchForm path={`/${lang}/places`} name="places" search={search} />
+        <SearchForm path={`/${lang}/places`} kind="places" search={search} />
       </div>
       <PlaceList search={search} />
     </main>

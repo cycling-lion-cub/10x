@@ -11,6 +11,7 @@ import {
 } from "react";
 
 import { type Lang, LANGS } from "../lang/lang";
+import { MESSAGES } from "../lang/messages";
 import { useLang } from "../lang/useLang";
 import * as styles from "./LangToggle.css";
 
@@ -63,7 +64,11 @@ function LangLinks({ ended }: { ended: boolean }) {
     pathname.replace(`/${lang}`, `/${nextLang}`) + (ended ? "?ended=true" : "");
 
   return (
-    <div className={styles.toggle} role="group" aria-label="Language">
+    <div
+      className={styles.toggle}
+      role="group"
+      aria-label={MESSAGES[lang].language}
+    >
       <span
         ref={thumbRef}
         className={styles.thumb[optimisticLang]}

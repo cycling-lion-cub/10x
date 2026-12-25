@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { startTransition, useOptimistic } from "react";
 
+import { MESSAGES } from "../../lang/messages";
 import { useLang } from "../../lang/useLang";
 import * as styles from "./EndedToggle.css";
 
@@ -29,7 +30,7 @@ export function EndedToggle({ checked }: { checked: boolean }) {
         checked={optimisticChecked}
         onChange={(event) => handleChange(event.target.checked)}
       />
-      Show ended events
+      {MESSAGES[lang].showEndedEvents}
     </label>
   );
 }
