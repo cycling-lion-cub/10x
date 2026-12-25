@@ -30,6 +30,7 @@ export type Lang =
 export type EventsQueryVariables = Exact<{
   lang: Lang;
   after?: string | null | undefined;
+  includeEnded: boolean;
 }>;
 
 
@@ -64,8 +65,8 @@ export class TypedDocumentString<TResult, TVariables>
 }
 
 export const EventsDocument = new TypedDocumentString(`
-    query Events($lang: Lang!, $after: String) {
-  events(lang: $lang, after: $after) {
+    query Events($lang: Lang!, $after: String, $includeEnded: Boolean!) {
+  events(lang: $lang, after: $after, includeEnded: $includeEnded) {
     edges {
       node {
         id

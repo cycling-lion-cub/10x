@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { Card, CardList } from "../../components/Card";
 import { LoadError } from "../../components/LoadError";
 import { LoadMore } from "../../components/LoadMore";
@@ -15,8 +17,8 @@ const STATUS_NAMES: Record<EventStatus, string> = {
   ENDED: "Ended",
 };
 
-export function EventList() {
-  const query = useEvents("EN");
+export function EventList({ includeEnded }: { includeEnded: boolean }) {
+  const query = useEvents("EN", includeEnded);
 
   if (query.isPending) return <p>Loading events…</p>;
 
@@ -26,7 +28,16 @@ export function EventList() {
   const events = query.data.pages.flatMap((page) => page.events.edges);
 
   if (events.length === 0) {
-    return <p role="status">No ongoing or upcoming events.</p>;
+    return (
+      <div role="status">
+        <p>
+          {includeEnded ? "No events yet." : "No ongoing or upcoming events."}
+        </p>
+        {!includeEnded && (
+          <Link href="/events?ended=true">Show ended events</Link>
+        )}
+      </div>
+    );
   }
 
   return (
@@ -40,7 +51,11 @@ export function EventList() {
             thumbnailUrl={node.thumbnailUrl}
           >
             <p className={styles.period}>
-              {STATUS_NAMES[node.status]} ·{" "}
+              {node.status === "ENDED" ? (
+                <span className={styles.endedTag}>{STATUS_NAMES.ENDED}</span>
+              ) : (
+                `${STATUS_NAMES[node.status]} ·`
+              )}{" "}
               {formatPeriod(node.startDate, node.endDate)}
             </p>
           </Card>
