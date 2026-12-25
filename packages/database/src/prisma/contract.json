@@ -8,6 +8,10 @@
       "model": "Event",
       "namespace": "public"
     },
+    "EventDetailStatus": {
+      "model": "EventDetailStatus",
+      "namespace": "public"
+    },
     "EventTranslation": {
       "model": "EventTranslation",
       "namespace": "public"
@@ -25,6 +29,15 @@
     "namespaces": {
       "public": {
         "enum": {
+          "DetailType": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "Overview",
+                "value": "overview"
+              }
+            ]
+          },
           "ImageLicense": {
             "codecId": "pg/text@1",
             "members": [
@@ -123,6 +136,13 @@
                   "kind": "scalar"
                 }
               },
+              "homepage": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "id": {
                 "nullable": false,
                 "type": {
@@ -172,6 +192,13 @@
                 }
               },
               "overview": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "phone": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
@@ -242,6 +269,21 @@
               }
             },
             "relations": {
+              "detailStatuses": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "eventId"
+                  ]
+                },
+                "to": {
+                  "model": "EventDetailStatus",
+                  "namespace": "public"
+                }
+              },
               "translations": {
                 "cardinality": "1:N",
                 "on": {
@@ -284,6 +326,9 @@
                 "endDate": {
                   "column": "endDate"
                 },
+                "homepage": {
+                  "column": "homepage"
+                },
                 "id": {
                   "column": "id"
                 },
@@ -304,6 +349,9 @@
                 },
                 "overview": {
                   "column": "overview"
+                },
+                "phone": {
+                  "column": "phone"
                 },
                 "regionCode": {
                   "column": "regionCode"
@@ -332,6 +380,106 @@
               },
               "namespaceId": "public",
               "table": "Event"
+            }
+          },
+          "EventDetailStatus": {
+            "fields": {
+              "collectedAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "eventId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "failureCount": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "lastError": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "sourceModifiedAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "type": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "DetailType",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              }
+            },
+            "relations": {
+              "event": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "eventId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Event",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "collectedAt": {
+                  "column": "collectedAt"
+                },
+                "eventId": {
+                  "column": "eventId"
+                },
+                "failureCount": {
+                  "column": "failureCount"
+                },
+                "lastError": {
+                  "column": "lastError"
+                },
+                "sourceModifiedAt": {
+                  "column": "sourceModifiedAt"
+                },
+                "type": {
+                  "column": "type"
+                }
+              },
+              "namespaceId": "public",
+              "table": "EventDetailStatus"
             }
           },
           "EventTranslation": {
@@ -861,6 +1009,11 @@
                   "dataType": "pg/date",
                   "nullable": true
                 },
+                "homepage": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
                 "id": {
                   "codecId": "pg/uuid@1",
                   "dataType": "pg/uuid",
@@ -902,6 +1055,11 @@
                   "nullable": true
                 },
                 "overview": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "phone": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": true
@@ -967,6 +1125,102 @@
                   ]
                 }
               ]
+            },
+            "EventDetailStatus": {
+              "checks": [
+                {
+                  "expression": "\"type\" IN ('overview')",
+                  "name": "EventDetailStatus_type_check_579c43f2",
+                  "prefix": "EventDetailStatus_type_check"
+                }
+              ],
+              "columns": {
+                "collectedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "eventId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "failureCount": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "kind": "literal",
+                    "value": 0
+                  },
+                  "nullable": false
+                },
+                "lastError": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "sourceModifiedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "type": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "DetailType",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "EventDetailStatus_eventId_idx_6a266d47"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "eventId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "EventDetailStatus"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Event"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "eventId"
+                  ],
+                  "name": "EventDetailStatus_eventId_idx_6a266d47",
+                  "prefix": "EventDetailStatus_eventId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "eventId",
+                  "type"
+                ]
+              },
+              "uniques": []
             },
             "EventTranslation": {
               "checks": [
@@ -1317,6 +1571,12 @@
             }
           },
           "valueSet": {
+            "DetailType": {
+              "kind": "valueSet",
+              "values": [
+                "overview"
+              ]
+            },
             "ImageLicense": {
               "kind": "valueSet",
               "values": [
@@ -1343,7 +1603,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "aadf02fd8ee3d37f6321af55c161ce7927e2405f9c55fb4a85f94afa4a34af4a"
+    "storageHash": "858fb1f18bbfa9edc962b025b7c9009eb25d08d196d42403b2967567f1f5086f"
   },
   "execution": {
     "executionHash": "5a4b699e3f50338f92de5745b68579b5a18abfd91ffe666eacff4d3dd9e54a08",

@@ -22,6 +22,12 @@ enum TranslationLanguage {
   En = "en"
 }
 
+/// 콘텐츠마다 따로 받는 상세의 종류
+enum DetailType {
+  @@type("pg/text@1")
+  Overview = "overview"
+}
+
 /// 여행지. 칸의 의미는 docs/specs/contracts/data-model.md에 있습니다.
 model Place {
   id                Uuid               @id @onCreate(uuid(7))
@@ -75,6 +81,9 @@ model Event {
   /// 한국 날짜입니다. 비어 있으면 시작일 하루만 진행합니다.
   endDate           Date?
   overview          String?
+  /// TourAPI 원문 그대로입니다. 주소만 있기도 하고 설명이 섞여 있기도 합니다.
+  homepage          String?
+  phone             String?
   address           String?
   addressDetail     String?
   zipcode           String?
@@ -93,7 +102,8 @@ model Event {
   createdAt         DateTime           @default(now()) @onCreate(now())
   updatedAt         temporal.UpdatedAt
 
-  translations EventTranslation[]
+  translations   EventTranslation[]
+  detailStatuses EventDetailStatus[]
 }
 
 /// 행사 번역. 행사 하나에 언어별로 한 줄씩 붙습니다.
@@ -109,4 +119,21 @@ model EventTranslation {
   event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
 
   @@id([eventId, language])
+}
+
+/// 행사 수집 상태. 행사 하나에 상세 종류별로 한 줄씩 붙습니다.
+model EventDetailStatus {
+  eventId          Uuid
+  type             DetailType
+  /// 마지막으로 받은 시각. 아직 받지 못했으면 비어 있습니다.
+  collectedAt      DateTime?
+  /// 받은 상세의 TourAPI 수정일. 비어 있거나 행사의 수정일과 다르면 다시 받습니다.
+  sourceModifiedAt DateTime?
+  /// 마지막으로 받은 뒤 이어서 실패한 횟수
+  failureCount     Int       @default(0)
+  lastError        String?
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@id([eventId, type])
 }
