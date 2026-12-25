@@ -22,9 +22,59 @@ type EventConnection {
   pageInfo: PageInfo!
 }
 
+"""행사 상세. 글은 TourAPI에서 받은 그대로이고, 없던 값은 null입니다"""
+type EventDetail {
+  address: String
+  addressDetail: String
+  ageLimit: String
+
+  """관람에 걸리는 시간"""
+  duration: String
+
+  """한국 날짜. 없으면 시작일 하루만 진행합니다"""
+  endDate: String
+  fee: String
+
+  """주소에 설명이 섞여 있기도 합니다"""
+  homepage: String
+
+  """시간"""
+  hours: String
+  id: ID!
+  imageLicense: ImageLicense
+
+  """대표 이미지 원본"""
+  imageUrl: String
+
+  """보여 줄 순서대로 있습니다. 대표 이미지도 들어 있을 수 있습니다"""
+  images: [EventImage!]!
+  latitude: Float
+  longitude: Float
+
+  """소개글"""
+  overview: String
+  phone: String
+  program: String
+
+  """한국 날짜. 예: 2026-12-25"""
+  startDate: String!
+  status: EventStatus!
+  thumbnailUrl: String
+  title: String!
+
+  """장소의 이름"""
+  venue: String
+}
+
 type EventEdge {
   cursor: String!
   node: Event!
+}
+
+type EventImage {
+  license: ImageLicense
+  thumbnailUrl: String
+  url: String!
 }
 
 """행사의 진행 상태. 한국 날짜로 판정합니다"""
@@ -81,6 +131,9 @@ type PlaceEdge {
 }
 
 type Query {
+  """행사 상세. 없거나 공개되지 않은 행사, 고른 언어의 번역이 없는 행사는 null입니다"""
+  event(id: ID!, lang: Lang! = EN): EventDetail
+
   """공개된 행사 목록"""
   events(
     after: String

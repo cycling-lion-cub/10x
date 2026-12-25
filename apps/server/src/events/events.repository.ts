@@ -92,4 +92,63 @@ export class EventsRepository {
       lang === Lang.KO ? event : { ...event, ...translations[0]! },
     );
   }
+
+  /** 공개된 행사 하나를 이미지와 함께 가져옵니다. 영어면 번역이 있을 때만 가져옵니다. */
+  async findPublicOne(id: string, lang: Lang) {
+    const row = await this.prisma.db.orm.public.Event.where({
+      id,
+      isPublic: true,
+    })
+      .select(
+        "id",
+        "title",
+        "address",
+        "thumbnailUrl",
+        "imageLicense",
+        "startDate",
+        "endDate",
+        "overview",
+        "addressDetail",
+        "latitude",
+        "longitude",
+        "imageUrl",
+        "venue",
+        "hours",
+        "fee",
+        "program",
+        "ageLimit",
+        "duration",
+        "phone",
+        "homepage",
+      )
+      .include("translations", (translations) =>
+        translations
+          .where({ language: "en" })
+          .select("title", "address", "overview"),
+      )
+      .include("images", (images) =>
+        images
+          .select("url", "thumbnailUrl", "license")
+          .orderBy((image) => image.position.asc()),
+      )
+      .first();
+    if (!row) return null;
+
+    const { translations, ...event } = row;
+    if (lang === Lang.KO) return event;
+    const [translation] = translations;
+    if (!translation) return null;
+    return {
+      ...event,
+      ...translation,
+      // 번역 테이블에 아직 없는 칸입니다. 영어 화면에 국문이 섞이지 않게 비웁니다. (임시)
+      addressDetail: null,
+      venue: null,
+      hours: null,
+      fee: null,
+      program: null,
+      ageLimit: null,
+      duration: null,
+    };
+  }
 }
