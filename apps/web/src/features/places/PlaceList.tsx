@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
+
 import { PlaceImage } from "./PlaceImage";
 import * as styles from "./PlaceList.css";
 import { usePlaces } from "./usePlaces";
 
-export function PlaceList() {
+export function PlaceList({ search }: { search: string }) {
   const {
     data,
     isPending,
@@ -14,7 +16,7 @@ export function PlaceList() {
     hasNextPage,
     fetchNextPage,
     refetch,
-  } = usePlaces("EN");
+  } = usePlaces("EN", search);
 
   if (isPending) return <p>Loading places…</p>;
 
@@ -31,6 +33,15 @@ export function PlaceList() {
   }
 
   const places = data.pages.flatMap((page) => page.places.edges);
+
+  if (places.length === 0) {
+    return (
+      <div role="status">
+        <p>{search ? `No places match “${search}”.` : "No places yet."}</p>
+        {search && <Link href="/places">Show all places</Link>}
+      </div>
+    );
+  }
 
   return (
     <>
