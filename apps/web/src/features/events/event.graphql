@@ -7,6 +7,9 @@ query Event($id: ID!, $lang: Lang!) {
     latitude
     longitude
     imageUrl
+    images {
+      url
+    }
     startDate
     endDate
     status

@@ -3,13 +3,14 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { CardImage } from "../../components/CardImage";
 import { LoadError } from "../../components/LoadError";
 import { API_LANG } from "../../lang/lang";
 import { MESSAGES } from "../../lang/messages";
 import { useLang } from "../../lang/useLang";
 import * as styles from "./EventDetail.css";
 import { EventPeriod } from "./EventPeriod";
+import { EventPhotos } from "./EventPhotos";
+import { getPhotos } from "./getPhotos";
 import { googleMapUrl, naverMapUrl } from "./mapLinks";
 import { splitLines } from "./splitLines";
 import { splitLinks } from "./splitLinks";
@@ -57,9 +58,10 @@ export function EventDetail({ id }: { id: string }) {
 
   return (
     <article>
-      <div className={styles.image}>
-        <CardImage url={event.imageUrl} />
-      </div>
+      <EventPhotos
+        photos={getPhotos(event.imageUrl, event.images)}
+        title={event.title}
+      />
       <EventPeriod
         status={event.status}
         startDate={event.startDate}

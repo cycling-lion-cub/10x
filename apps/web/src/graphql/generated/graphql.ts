@@ -33,7 +33,7 @@ export type EventQueryVariables = Exact<{
 }>;
 
 
-export type EventQuery = { event: { id: string, title: string, address: string | null, addressDetail: string | null, latitude: number | null, longitude: number | null, imageUrl: string | null, startDate: string, endDate: string | null, status: EventStatus, overview: string | null, venue: string | null, hours: string | null, fee: string | null, program: string | null, ageLimit: string | null, duration: string | null, phone: string | null, homepage: string | null } | null };
+export type EventQuery = { event: { id: string, title: string, address: string | null, addressDetail: string | null, latitude: number | null, longitude: number | null, imageUrl: string | null, startDate: string, endDate: string | null, status: EventStatus, overview: string | null, venue: string | null, hours: string | null, fee: string | null, program: string | null, ageLimit: string | null, duration: string | null, phone: string | null, homepage: string | null, images: Array<{ url: string }> } | null };
 
 export type EventsQueryVariables = Exact<{
   lang: Lang;
@@ -83,6 +83,9 @@ export const EventDocument = new TypedDocumentString(`
     latitude
     longitude
     imageUrl
+    images {
+      url
+    }
     startDate
     endDate
     status
