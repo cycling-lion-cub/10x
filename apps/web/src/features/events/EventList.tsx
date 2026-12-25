@@ -8,8 +8,7 @@ import { LoadMore } from "../../components/LoadMore";
 import { API_LANG } from "../../lang/lang";
 import { MESSAGES } from "../../lang/messages";
 import { useLang } from "../../lang/useLang";
-import * as styles from "./EventList.css";
-import { formatPeriod } from "./formatPeriod";
+import { EventPeriod } from "./EventPeriod";
 import { useEvents } from "./useEvents";
 
 export function EventList({
@@ -58,20 +57,16 @@ export function EventList({
         {events.map(({ node }) => (
           <Card
             key={node.id}
+            href={`/${lang}/events/${node.id}`}
             title={node.title}
             address={node.address}
             thumbnailUrl={node.thumbnailUrl}
           >
-            <p className={styles.period}>
-              {node.status === "ENDED" ? (
-                <span className={styles.endedTag}>
-                  {messages.eventStatus.ENDED}
-                </span>
-              ) : (
-                `${messages.eventStatus[node.status]} ·`
-              )}{" "}
-              {formatPeriod(lang, node.startDate, node.endDate)}
-            </p>
+            <EventPeriod
+              status={node.status}
+              startDate={node.startDate}
+              endDate={node.endDate}
+            />
           </Card>
         ))}
       </CardList>

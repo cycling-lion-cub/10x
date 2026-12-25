@@ -49,7 +49,14 @@ function TabLinks({ search }: { search: string | null }) {
                 ? { pathname: pathWithLang, query: { search } }
                 : pathWithLang
             }
-            aria-current={pathname === pathWithLang ? "page" : undefined}
+            aria-current={
+              pathname === pathWithLang
+                ? "page"
+                : // 상세 화면에서도 그 탭이 선택된 채로 보입니다. 추천 탭은 모든 주소의 앞부분과 같아서 뺍니다.
+                  path && pathname.startsWith(`${pathWithLang}/`)
+                  ? "true"
+                  : undefined
+            }
           >
             {messages[name]}
           </Link>

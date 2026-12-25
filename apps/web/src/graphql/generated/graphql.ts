@@ -27,6 +27,14 @@ export type Lang =
   /** 국문 원본 */
   | 'KO';
 
+export type EventQueryVariables = Exact<{
+  id: string | number;
+  lang: Lang;
+}>;
+
+
+export type EventQuery = { event: { id: string, title: string, address: string | null, addressDetail: string | null, latitude: number | null, longitude: number | null, imageUrl: string | null, startDate: string, endDate: string | null, status: EventStatus, overview: string | null, venue: string | null, hours: string | null, fee: string | null, program: string | null, ageLimit: string | null, duration: string | null, phone: string | null, homepage: string | null } | null };
+
 export type EventsQueryVariables = Exact<{
   lang: Lang;
   after?: string | null | undefined;
@@ -65,6 +73,31 @@ export class TypedDocumentString<TResult, TVariables>
   }
 }
 
+export const EventDocument = new TypedDocumentString(`
+    query Event($id: ID!, $lang: Lang!) {
+  event(id: $id, lang: $lang) {
+    id
+    title
+    address
+    addressDetail
+    latitude
+    longitude
+    imageUrl
+    startDate
+    endDate
+    status
+    overview
+    venue
+    hours
+    fee
+    program
+    ageLimit
+    duration
+    phone
+    homepage
+  }
+}
+    `) as unknown as TypedDocumentString<EventQuery, EventQueryVariables>;
 export const EventsDocument = new TypedDocumentString(`
     query Events($lang: Lang!, $after: String, $search: String, $includeEnded: Boolean!) {
   events(lang: $lang, after: $after, search: $search, includeEnded: $includeEnded) {

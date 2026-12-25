@@ -37,6 +37,22 @@ export const en = {
   noCurrentEvents: "No ongoing or upcoming events.",
   showEndedEvents: "Show ended events",
   eventStatus: { ONGOING: "Ongoing", UPCOMING: "Upcoming", ENDED: "Ended" },
+  eventDetail: {
+    notFound: "We couldn’t find this event.",
+    info: "Details",
+    venue: "Venue",
+    hours: "Hours",
+    fee: "Admission",
+    ageLimit: "Age limit",
+    duration: "Duration",
+    phone: "Phone",
+    homepage: "Website",
+    overview: "About",
+    program: "Program",
+    location: "Location",
+    googleMap: "Open in Google Maps",
+    naverMap: "Open in NAVER Map",
+  },
 };
 
 export type Messages = typeof en;
