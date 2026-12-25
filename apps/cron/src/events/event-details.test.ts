@@ -227,3 +227,58 @@ it("이용 안내를 받은 그대로 저장하고, 소개글과 따로 기록�
   ]);
   expect(await collectGuides()).toEqual({ pending: 0, saved: 0, failed: 0 });
 });
+
+it("이미지 목록을 받은 순서대로 저장하고, 다시 받으면 통째로 바꾼다", async () => {
+  await addEvent("1");
+  const image = (name: string, changes: object = {}) => ({
+    originimgurl: `https://example.com/${name}.jpg`,
+    smallimageurl: `https://example.com/${name}-small.jpg`,
+    cpyrhtDivCd: "Type3",
+    // 실제 응답처럼 번호가 겹칩니다.
+    serialnum: "100_1",
+    ...changes,
+  });
+  const collectImages = () => app.get(EventDetailsService).collectImages();
+  const savedImages = () =>
+    db()
+      .EventImage.orderBy((saved) => saved.position.asc())
+      .all();
+
+  const urls = respond({
+    1: ok(
+      image("나", { originimgurl: "http://example.com/나.jpg" }),
+      image("주소 없음", { originimgurl: "" }),
+      image("가", { smallimageurl: "", cpyrhtDivCd: "" }),
+    ),
+  });
+  expect(await collectImages()).toEqual({ pending: 1, saved: 1, failed: 0 });
+  expect(urls[0]!.pathname).toMatch(/\/detailImage2$/);
+
+  const { id: eventId } = (await savedEvent("1"))!;
+  expect(await savedImages()).toEqual([
+    {
+      eventId,
+      position: 1,
+      url: "https://example.com/나.jpg",
+      thumbnailUrl: "https://example.com/나-small.jpg",
+      license: "Type3",
+    },
+    {
+      eventId,
+      position: 2,
+      url: "https://example.com/가.jpg",
+      thumbnailUrl: null,
+      license: null,
+    },
+  ]);
+
+  await db()
+    .Event.where({ tourApiId: "1" })
+    .updateFirst({ tourApiModifiedAt: new Date("2026-12-25T00:00:00Z") });
+  respond({ 1: ok(image("다")) });
+  await collectImages();
+
+  expect(await savedImages()).toMatchObject([
+    { position: 1, url: "https://example.com/다.jpg" },
+  ]);
+});

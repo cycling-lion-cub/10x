@@ -56,10 +56,10 @@ function toCoordinate(value: string): number | null {
   return Number(value) || null;
 }
 
-function toHttps(url: string): string | null {
+export function toHttps(url: string): string | null {
   return url.replace(/^http:/, "https:") || null;
 }
 
-function toImageLicense(value: string): "Type1" | "Type3" | null {
+export function toImageLicense(value: string): "Type1" | "Type3" | null {
   return value === "Type1" || value === "Type3" ? value : null;
 }

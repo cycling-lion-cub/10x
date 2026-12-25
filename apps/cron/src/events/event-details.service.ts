@@ -1,4 +1,5 @@
 import { Injectable, Logger } from "@nestjs/common";
+import { toHttps, toImageLicense } from "../contents/to-content.js";
 import { TourApiService } from "../tour-api/tour-api.service.js";
 import {
   EventDetailsRepository,
@@ -23,9 +24,11 @@ export class EventDetailsService {
     return this.collect("overview", "소개글", async (tourApiId) => {
       const item = await this.tourApi.findOverview(tourApiId);
       return {
-        overview: item?.overview || null,
-        homepage: item?.homepage || null,
-        phone: item?.tel || null,
+        fields: {
+          overview: item?.overview || null,
+          homepage: item?.homepage || null,
+          phone: item?.tel || null,
+        },
       };
     });
   }
@@ -35,12 +38,33 @@ export class EventDetailsService {
     return this.collect("guide", "이용 안내", async (tourApiId) => {
       const item = await this.tourApi.findEventGuide(tourApiId);
       return {
-        venue: item?.eventplace || null,
-        hours: item?.playtime || null,
-        fee: item?.usetimefestival || null,
-        program: item?.program || null,
-        ageLimit: item?.agelimit || null,
-        duration: item?.spendtimefestival || null,
+        fields: {
+          venue: item?.eventplace || null,
+          hours: item?.playtime || null,
+          fee: item?.usetimefestival || null,
+          program: item?.program || null,
+          ageLimit: item?.agelimit || null,
+          duration: item?.spendtimefestival || null,
+        },
+      };
+    });
+  }
+
+  /** 이미지 목록을 받아 저장합니다. */
+  collectImages() {
+    return this.collect("images", "이미지 목록", async (tourApiId) => {
+      const items = await this.tourApi.findImages(tourApiId);
+      return {
+        images: items.flatMap((item) => {
+          const url = toHttps(item.originimgurl);
+          // 주소가 없으면 보여 줄 수 없으므로 뺍니다.
+          if (!url) return [];
+          return {
+            url,
+            thumbnailUrl: toHttps(item.smallimageurl),
+            license: toImageLicense(item.cpyrhtDivCd),
+          };
+        }),
       };
     });
   }
