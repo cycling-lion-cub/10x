@@ -4,13 +4,10 @@ const BASE_URL = "https://apis.data.go.kr/B551011/KorService2";
 const PAGE_SIZE = 1000;
 const TIMEOUT = 30_000;
 
-/** searchFestival2 응답에서 저장하는 칸입니다. 값이 없으면 ""로 옵니다. */
-export type TourApiEvent = {
+/** 목록 응답에서 저장하는 칸입니다. 값이 없으면 ""로 옵니다. */
+export type TourApiContent = {
   contentid: string;
   title: string;
-  /** 20261225 형식 */
-  eventstartdate: string;
-  eventenddate: string;
   addr1: string;
   addr2: string;
   zipcode: string;
@@ -29,6 +26,16 @@ export type TourApiEvent = {
   /** 20261225013000 형식 */
   modifiedtime: string;
 };
+
+export type TourApiEvent = TourApiContent & {
+  /** 20261225 형식 */
+  eventstartdate: string;
+  eventenddate: string;
+};
+
+/** TourAPI의 콘텐츠 유형 번호입니다. */
+export const CONTENT_TYPE = { attraction: "12", culture: "14" } as const;
+export type PlaceType = keyof typeof CONTENT_TYPE;
 
 type TourApiBody<Item> = {
   totalCount: number;
@@ -50,19 +57,29 @@ export class TourApiService {
     this.serviceKey = serviceKey;
   }
 
-  /** 기준일에 진행 중이거나 그 뒤에 열리는 행사를 모두 받습니다. date는 20261225 형식입니다. */
-  findEvents(date: string): Promise<TourApiEvent[]> {
-    return this.fetchAll<TourApiEvent>("searchFestival2", {
+  /** 기준일에 진행 중이거나 그 뒤에 열리는 행사를 한 페이지씩 받습니다. date는 20261225 형식입니다. */
+  findEvents(date: string): AsyncGenerator<TourApiEvent[]> {
+    return this.fetchPages<TourApiEvent>("searchFestival2", {
       eventStartDate: date,
     });
   }
 
-  /** 마지막 페이지까지 이어 받습니다. */
-  private async fetchAll<Item>(
+  /** 전국의 관광지나 문화시설을 한 페이지씩 받습니다. */
+  findPlaces(type: PlaceType): AsyncGenerator<TourApiContent[]> {
+    return this.fetchPages<TourApiContent>("areaBasedList2", {
+      contentTypeId: CONTENT_TYPE[type],
+    });
+  }
+
+  /**
+   * 마지막 페이지까지 이어 받으면서, 한 페이지를 받을 때마다 넘겨줍니다.
+   * 양이 많아도 받은 만큼씩 저장할 수 있게 하기 위해서입니다.
+   */
+  private async *fetchPages<Item>(
     operation: string,
     params: Record<string, string>,
-  ): Promise<Item[]> {
-    const items: Item[] = [];
+  ): AsyncGenerator<Item[]> {
+    let received = 0;
     for (let pageNo = 1; ; pageNo++) {
       const body = await this.fetchPage<Item>(operation, {
         ...params,
@@ -72,8 +89,10 @@ export class TourApiService {
         pageNo: String(pageNo),
       });
       const page = body.items === "" ? [] : body.items.item;
-      items.push(...page);
-      if (page.length === 0 || items.length >= body.totalCount) return items;
+      if (page.length === 0) return;
+      yield page;
+      received += page.length;
+      if (received >= body.totalCount) return;
     }
   }
 
@@ -84,7 +103,7 @@ export class TourApiService {
     const query = new URLSearchParams({
       serviceKey: this.serviceKey,
       MobileOS: "ETC",
-      MobileApp: "10x",
+      MobileApp: "app",
       _type: "json",
       ...params,
     });
