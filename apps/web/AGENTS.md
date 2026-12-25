@@ -10,7 +10,7 @@ web(Next.js)에서 작업할 때만 해당하는 규칙입니다. 공통 규칙�
   - `components/`: 여러 기능이 함께 쓰는 UI. 처음 필요할 때 만듭니다
   - `graphql/`: 모든 기능이 함께 쓰는 요청 도구
 - 여러 기능을 함께 보여 주는 화면은 그 화면의 폴더를 따로 만들어 가져다 씁니다. 예: `features/recommendation/`
-- 컴포넌트 파일은 컴포넌트 이름과 같게(`PlaceList.tsx`, `PlaceList.css.ts`), 훅 파일은 훅 이름과 같게(`usePlaces.ts`) 짓습니다. `app/`의 파일과 폴더는 소문자로 짓습니다.
+- 컴포넌트 파일은 컴포넌트 이름과 같게(`EventList.tsx`, `EventList.css.ts`), 훅 파일은 훅 이름과 같게(`usePlaces.ts`) 짓습니다. `app/`의 파일과 폴더는 소문자로 짓습니다.
 - GraphQL 쿼리는 쓰는 기능 폴더에 `.graphql` 파일로 두고, `src/graphql/request.ts`의 `request`로 보냅니다.
 - `.graphql` 파일이나 server의 스키마가 바뀌면 이 폴더에서 `pnpm codegen`을 실행합니다. `src/graphql/generated/`는 직접 고치지 않고 함께 커밋합니다.
 - server 주소는 환경변수 `SERVER_URL`로 바꿉니다. 없으면 `http://localhost:4000`을 씁니다. 빌드할 때 정해지므로 값을 바꾸면 다시 빌드합니다.

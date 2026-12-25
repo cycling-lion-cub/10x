@@ -1,10 +1,10 @@
 import { useState } from "react";
 
-import * as styles from "./PlaceImage.css";
+import * as styles from "./CardImage.css";
 
 const NO_IMAGE = "/images/no-image.svg";
 
-export function PlaceImage({ url }: { url: string | null }) {
+export function CardImage({ url }: { url: string | null }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
 
   // 이미지가 없거나 열리지 않으면 기본 이미지를 보여 줍니다.
