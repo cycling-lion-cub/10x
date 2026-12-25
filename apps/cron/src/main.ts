@@ -1,0 +1,15 @@
+import { Logger } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import { AppModule } from "./app.module.js";
+import { EventsService } from "./events/events.service.js";
+
+// 요청을 기다리는 서버가 아니라, 수집을 한 번 하고 꺼지는 프로그램입니다.
+const app = await NestFactory.createApplicationContext(AppModule);
+try {
+  await app.get(EventsService).collect();
+} catch (error) {
+  new Logger("cron").error("수집에 실패했습니다.", error);
+  process.exitCode = 1;
+} finally {
+  await app.close();
+}

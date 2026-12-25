@@ -17,6 +17,10 @@
       "cache": false,
       "env": ["SERVER_URL"],
       "persistent": true
+    },
+    "collect": {
+      "dependsOn": ["^build"],
+      "cache": false
     }
   }
 }
