@@ -17,8 +17,14 @@ const STATUS_NAMES: Record<EventStatus, string> = {
   ENDED: "Ended",
 };
 
-export function EventList({ includeEnded }: { includeEnded: boolean }) {
-  const query = useEvents("EN", includeEnded);
+export function EventList({
+  search,
+  includeEnded,
+}: {
+  search: string;
+  includeEnded: boolean;
+}) {
+  const query = useEvents("EN", search, includeEnded);
 
   if (query.isPending) return <p>Loading events…</p>;
 
@@ -26,6 +32,15 @@ export function EventList({ includeEnded }: { includeEnded: boolean }) {
   if (!query.data) return <LoadError query={query} name="events" />;
 
   const events = query.data.pages.flatMap((page) => page.events.edges);
+
+  if (events.length === 0 && search) {
+    return (
+      <div role="status">
+        <p>No events match “{search}”, including ended events.</p>
+        <Link href="/events">Show all events</Link>
+      </div>
+    );
+  }
 
   if (events.length === 0) {
     return (

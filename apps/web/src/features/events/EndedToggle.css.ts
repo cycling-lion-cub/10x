@@ -5,6 +5,5 @@ export const label = style({
   display: "flex",
   alignItems: "center",
   gap: 8,
-  width: "fit-content",
-  margin: "0 0 16px auto",
+  marginLeft: "auto",
 });
