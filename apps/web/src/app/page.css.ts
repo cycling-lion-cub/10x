@@ -1,7 +1,3 @@
 import { style } from "@vanilla-extract/css";
 
-export const main = style({
-  display: "grid",
-  placeItems: "center",
-  minHeight: "100dvh",
-});
+export const main = style({ maxWidth: 1080, margin: "0 auto", padding: 24 });
