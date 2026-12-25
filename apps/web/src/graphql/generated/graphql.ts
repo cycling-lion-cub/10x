@@ -4,6 +4,15 @@ import type { DocumentTypeDecoration } from '@graphql-typed-document-node/core';
 type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 /** Internal type. DO NOT USE DIRECTLY. */
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
+/** 행사의 진행 상태. 한국 날짜로 판정합니다 */
+export type EventStatus =
+  /** 종료 */
+  | 'ENDED'
+  /** 진행 중 */
+  | 'ONGOING'
+  /** 예정 */
+  | 'UPCOMING';
+
 /** 공공누리 유형 */
 export type ImageLicense =
   /** 출처 표시 */
@@ -17,6 +26,14 @@ export type Lang =
   | 'EN'
   /** 국문 원본 */
   | 'KO';
+
+export type EventsQueryVariables = Exact<{
+  lang: Lang;
+  after?: string | null | undefined;
+}>;
+
+
+export type EventsQuery = { events: { edges: Array<{ node: { id: string, title: string, address: string | null, thumbnailUrl: string | null, imageLicense: ImageLicense | null, startDate: string, endDate: string | null, status: EventStatus } }>, pageInfo: { hasNextPage: boolean, endCursor: string | null } } };
 
 export type PlacesQueryVariables = Exact<{
   lang: Lang;
@@ -46,6 +63,28 @@ export class TypedDocumentString<TResult, TVariables>
   }
 }
 
+export const EventsDocument = new TypedDocumentString(`
+    query Events($lang: Lang!, $after: String) {
+  events(lang: $lang, after: $after) {
+    edges {
+      node {
+        id
+        title
+        address
+        thumbnailUrl
+        imageLicense
+        startDate
+        endDate
+        status
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+    `) as unknown as TypedDocumentString<EventsQuery, EventsQueryVariables>;
 export const PlacesDocument = new TypedDocumentString(`
     query Places($lang: Lang!, $after: String, $search: String) {
   places(lang: $lang, after: $after, search: $search) {

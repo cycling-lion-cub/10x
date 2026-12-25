@@ -1,0 +1,52 @@
+"use client";
+
+import { Card, CardList } from "../../components/Card";
+import { LoadError } from "../../components/LoadError";
+import { LoadMore } from "../../components/LoadMore";
+import type { EventStatus } from "../../graphql/generated/graphql";
+import * as styles from "./EventList.css";
+import { formatPeriod } from "./formatPeriod";
+import { useEvents } from "./useEvents";
+
+// 이름은 임시입니다.
+const STATUS_NAMES: Record<EventStatus, string> = {
+  ONGOING: "Ongoing",
+  UPCOMING: "Upcoming",
+  ENDED: "Ended",
+};
+
+export function EventList() {
+  const query = useEvents("EN");
+
+  if (query.isPending) return <p>Loading events…</p>;
+
+  // 한 번도 받지 못했을 때입니다. "더 보기"에서 실패하면 이미 받은 카드를 남깁니다.
+  if (!query.data) return <LoadError query={query} name="events" />;
+
+  const events = query.data.pages.flatMap((page) => page.events.edges);
+
+  if (events.length === 0) {
+    return <p role="status">No ongoing or upcoming events.</p>;
+  }
+
+  return (
+    <>
+      <CardList>
+        {events.map(({ node }) => (
+          <Card
+            key={node.id}
+            title={node.title}
+            address={node.address}
+            thumbnailUrl={node.thumbnailUrl}
+          >
+            <p className={styles.period}>
+              {STATUS_NAMES[node.status]} ·{" "}
+              {formatPeriod(node.startDate, node.endDate)}
+            </p>
+          </Card>
+        ))}
+      </CardList>
+      <LoadMore query={query} name="events" />
+    </>
+  );
+}

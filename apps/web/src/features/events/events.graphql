@@ -1,0 +1,20 @@
+query Events($lang: Lang!, $after: String) {
+  events(lang: $lang, after: $after) {
+    edges {
+      node {
+        id
+        title
+        address
+        thumbnailUrl
+        imageLicense
+        startDate
+        endDate
+        status
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
