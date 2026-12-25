@@ -30,7 +30,7 @@ export async function collectPages<Item extends TourApiContent, Content>({
       } catch (error) {
         // 하나의 값이 잘못되어도 나머지는 저장합니다.
         logger.warn(
-          `${item.contentid}을(를) 건너뜁니다. ${(error as Error).message}`,
+          `"${item.title}"(ID: ${item.contentid || "없음"})을(를) 건너뜁니다. ${(error as Error).message}`,
         );
       }
     }

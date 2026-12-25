@@ -133,6 +133,27 @@ describe("여행지 목록 수집", () => {
     expect(after[1]).toMatchObject({ id: before[1]!.id, title: "바뀐 뒤" });
   });
 
+  it("ID가 비어 있으면 건너뛰고 이름을 기록에 남긴다", async () => {
+    const warn = vi
+      .spyOn(Logger.prototype, "warn")
+      .mockImplementation(() => {});
+    // 빈 ID가 둘이어도 서로 겹쳐서 수집이 멈추지 않아야 합니다.
+    respond(
+      ok([
+        item({ contentid: "", title: "ID 없는 곳" }),
+        item({ contentid: "", title: "ID 없는 다른 곳" }),
+        item({ contentid: "1" }),
+      ]),
+    );
+
+    expect(await service().collect("attraction")).toMatchObject({
+      added: 1,
+      skipped: 2,
+    });
+    expect(await savedPlaces()).toMatchObject([{ tourApiId: "1" }]);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("ID 없는 곳"));
+  });
+
   it("중간에 실패하면 앞에서 받은 페이지는 남고, 다시 실행하면 이어서 채운다", async () => {
     const first = ok([item({ contentid: "1" })], 2);
     const second = ok([item({ contentid: "2" })], 2);

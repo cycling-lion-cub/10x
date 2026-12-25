@@ -5,6 +5,8 @@ import type { TourApiContent } from "../tour-api/tour-api.service.js";
  * 우리 기준으로 분류하고 정리하는 일은 규칙을 정한 뒤 여기에 추가합니다.
  */
 export function toContent(item: TourApiContent) {
+  // TourAPI가 가끔 ID를 빈 값으로 줍니다. ID가 없으면 상세를 받을 수도, 다시 찾을 수도 없습니다.
+  if (!item.contentid) throw new Error("TourAPI ID가 없습니다.");
   return {
     tourApiId: item.contentid,
     title: item.title,
