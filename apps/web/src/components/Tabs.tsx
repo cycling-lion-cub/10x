@@ -4,17 +4,18 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 
+import { useLang } from "../lang/useLang";
 import * as styles from "./Tabs.css";
 
-// 이름과 주소는 임시입니다.
+// 이름과 주소는 임시입니다. 주소 앞에 언어가 붙습니다. 예: /en/places
 const TABS = [
-  { name: "Recommended", path: "/", searchable: false },
+  { name: "Recommended", path: "", searchable: false },
   { name: "Places", path: "/places", searchable: true },
   { name: "Events", path: "/events", searchable: true },
   { name: "Companions", path: "/companions", searchable: false },
 ];
 
-/** 모든 화면 위에 보이는 탭입니다. */
+/** 화면을 고르는 탭입니다. */
 export function Tabs() {
   // 미리 만들어 두는 화면에서는 주소의 검색어를 알 수 없어서, 그동안 검색어 없는 탭을 보여 줍니다.
   return (
@@ -29,23 +30,29 @@ function TabLinksWithSearch() {
 }
 
 function TabLinks({ search }: { search: string | null }) {
+  const lang = useLang();
   const pathname = usePathname();
 
   return (
     <nav className={styles.nav} aria-label="Main">
-      {TABS.map(({ name, path, searchable }) => (
-        <Link
-          key={path}
-          className={styles.tab}
-          // 여행지와 행사 탭을 오갈 때는 검색어를 넘겨줍니다.
-          href={
-            searchable && search ? { pathname: path, query: { search } } : path
-          }
-          aria-current={pathname === path ? "page" : undefined}
-        >
-          {name}
-        </Link>
-      ))}
+      {TABS.map(({ name, path, searchable }) => {
+        const pathWithLang = `/${lang}${path}`;
+        return (
+          <Link
+            key={path}
+            className={styles.tab}
+            // 여행지와 행사 탭을 오갈 때는 검색어를 넘겨줍니다.
+            href={
+              searchable && search
+                ? { pathname: pathWithLang, query: { search } }
+                : pathWithLang
+            }
+            aria-current={pathname === pathWithLang ? "page" : undefined}
+          >
+            {name}
+          </Link>
+        );
+      })}
     </nav>
   );
 }

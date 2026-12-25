@@ -6,6 +6,8 @@ import { Card, CardList } from "../../components/Card";
 import { LoadError } from "../../components/LoadError";
 import { LoadMore } from "../../components/LoadMore";
 import type { EventStatus } from "../../graphql/generated/graphql";
+import { API_LANG } from "../../lang/lang";
+import { useLang } from "../../lang/useLang";
 import * as styles from "./EventList.css";
 import { formatPeriod } from "./formatPeriod";
 import { useEvents } from "./useEvents";
@@ -24,7 +26,8 @@ export function EventList({
   search: string;
   includeEnded: boolean;
 }) {
-  const query = useEvents("EN", search, includeEnded);
+  const lang = useLang();
+  const query = useEvents(API_LANG[lang], search, includeEnded);
 
   if (query.isPending) return <p>Loading events…</p>;
 
@@ -37,7 +40,7 @@ export function EventList({
     return (
       <div role="status">
         <p>No events match “{search}”, including ended events.</p>
-        <Link href="/events">Show all events</Link>
+        <Link href={`/${lang}/events`}>Show all events</Link>
       </div>
     );
   }
@@ -49,7 +52,7 @@ export function EventList({
           {includeEnded ? "No events yet." : "No ongoing or upcoming events."}
         </p>
         {!includeEnded && (
-          <Link href="/events?ended=true">Show ended events</Link>
+          <Link href={`/${lang}/events?ended=true`}>Show ended events</Link>
         )}
       </div>
     );
