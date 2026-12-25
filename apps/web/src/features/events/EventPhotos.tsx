@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 import { CardImage } from "../../components/CardImage";
 import { MESSAGES } from "../../lang/messages";
@@ -96,10 +97,33 @@ function PhotoGrid({ photos, title }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const allPhotosRef = useRef<HTMLDivElement>(null);
 
-  /** 전체 보기를 열고, 누른 사진이 보이는 곳으로 옮깁니다. */
+  // 전체 보기를 주소에 남깁니다. 예: ?photos=3 (세 번째 사진부터)
+  // 그래야 뒤로 가기를 눌렀을 때 목록이 아니라 상세 화면으로 돌아옵니다.
+  const openedPhoto = useSearchParams().get("photos");
+  const openedHereRef = useRef(false);
+
   const openAt = (index: number) => {
-    dialogRef.current?.showModal();
-    allPhotosRef.current?.children[index]?.scrollIntoView();
+    openedHereRef.current = true;
+    window.history.pushState(null, "", `?photos=${index + 1}`);
+  };
+
+  // 주소에 맞춰 열고 닫습니다. 뒤로 가기와 앞으로 가기도 여기서 처리됩니다.
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (openedPhoto === null) {
+      dialog?.close();
+    } else if (dialog && !dialog.open) {
+      dialog.showModal();
+      allPhotosRef.current?.children[Number(openedPhoto) - 1]?.scrollIntoView();
+    }
+  }, [openedPhoto]);
+
+  /** 닫기 버튼이나 Esc로 닫으면 주소도 되돌립니다. 뒤로 가기로 닫혔으면 이미 되돌아가 있습니다. */
+  const handleClose = () => {
+    if (openedPhoto === null) return;
+    if (openedHereRef.current) window.history.back();
+    // 새로 고치거나 링크로 바로 들어왔으면, 뒤로 가는 대신 주소만 바꿉니다.
+    else window.history.replaceState(null, "", window.location.pathname);
   };
 
   return (
@@ -133,6 +157,7 @@ function PhotoGrid({ photos, title }: Props) {
         ref={dialogRef}
         className={styles.dialog}
         aria-label={messages.photos}
+        onClose={handleClose}
       >
         <div className={styles.dialogHeader}>
           <button type="button" onClick={() => dialogRef.current?.close()}>
