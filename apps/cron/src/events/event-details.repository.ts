@@ -2,10 +2,10 @@ import { Injectable } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service.js";
 
 /** 상세의 종류입니다. 종류마다 TourAPI를 따로 부르고, 받았는지도 따로 기록합니다. */
-export type DetailType = "overview" | "guide";
+export type DetailType = "overview" | "guide" | "images";
 
 /** 상세에서 받아 행사에 저장하는 칸입니다. */
-export type EventDetails = Partial<
+type EventFields = Partial<
   Record<
     | "overview"
     | "homepage"
@@ -19,6 +19,15 @@ export type EventDetails = Partial<
     string | null
   >
 >;
+
+type EventImage = {
+  url: string;
+  thumbnailUrl: string | null;
+  license: "Type1" | "Type3" | null;
+};
+
+/** 한 번에 저장할 상세입니다. 받은 종류에 따라 둘 중 하나만 있습니다. */
+export type EventDetails = { fields: EventFields } | { images: EventImage[] };
 
 export type PendingEvent = {
   id: string;
@@ -72,8 +81,20 @@ export class EventDetailsRepository {
       lastError: null,
     };
     await this.prisma.db.transaction(async (tx) => {
-      const { Event, EventDetailStatus } = tx.orm.public;
-      await Event.where({ id: event.id }).updateFirst(details);
+      const { Event, EventImage, EventDetailStatus } = tx.orm.public;
+      if ("fields" in details) {
+        await Event.where({ id: event.id }).updateFirst(details.fields);
+      } else {
+        // 사진이 빠지거나 순서가 바뀔 수 있어, 전에 받은 것을 지우고 새로 넣습니다.
+        await EventImage.where({ eventId: event.id }).deleteAll();
+        for (const [index, image] of details.images.entries()) {
+          await EventImage.create({
+            eventId: event.id,
+            position: index + 1,
+            ...image,
+          });
+        }
+      }
       await EventDetailStatus.upsert({
         create: { eventId: event.id, type, ...received },
         update: received,

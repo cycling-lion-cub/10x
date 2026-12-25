@@ -51,6 +51,13 @@ export type TourApiEventGuide = {
   spendtimefestival: string;
 };
 
+/** 콘텐츠 하나의 이미지 목록 응답에서 저장하는 칸입니다. */
+export type TourApiImage = {
+  originimgurl: string;
+  smallimageurl: string;
+  cpyrhtDivCd: string;
+};
+
 /** TourAPI의 콘텐츠 유형 번호입니다. */
 export const CONTENT_TYPE = {
   attraction: "12",
@@ -108,6 +115,16 @@ export class TourApiService {
       contentTypeId: CONTENT_TYPE.event,
     });
     return toItems(body)[0] ?? null;
+  }
+
+  /** 콘텐츠 하나의 이미지 목록을 받습니다. 대표 이미지는 들어 있지 않을 때가 많습니다. */
+  async findImages(tourApiId: string): Promise<TourApiImage[]> {
+    const body = await this.request<TourApiImage>("detailImage2", {
+      contentId: tourApiId,
+      imageYN: "Y",
+      numOfRows: String(PAGE_SIZE),
+    });
+    return toItems(body);
   }
 
   /**

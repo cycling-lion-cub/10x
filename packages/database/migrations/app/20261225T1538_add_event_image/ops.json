@@ -1,0 +1,249 @@
+[
+  {
+    "id": "dropCheckConstraint.EventDetailStatus.EventDetailStatus_type_check_f0f37af6",
+    "label": "Drop check constraint \"EventDetailStatus_type_check_f0f37af6\" on \"EventDetailStatus\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "EventDetailStatus_type_check_f0f37af6",
+        "table": "EventDetailStatus"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"EventDetailStatus_type_check_f0f37af6\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "EventDetailStatus_type_check_f0f37af6",
+          "public",
+          "\"public\".\"EventDetailStatus\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"EventDetailStatus_type_check_f0f37af6\" on \"EventDetailStatus\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop check constraint \"EventDetailStatus_type_check_f0f37af6\"",
+        "sql": "ALTER TABLE \"public\".\"EventDetailStatus\" DROP CONSTRAINT \"EventDetailStatus_type_check_f0f37af6\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"EventDetailStatus_type_check_f0f37af6\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "EventDetailStatus_type_check_f0f37af6",
+          "public",
+          "\"public\".\"EventDetailStatus\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"EventDetailStatus_type_check_f0f37af6\" on \"EventDetailStatus\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.EventImage",
+    "label": "Create table \"EventImage\"",
+    "summary": "Creates table \"EventImage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "EventImage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"EventImage\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"EventImage\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"EventImage\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"EventImage\"",
+        "sql": "CREATE TABLE \"public\".\"EventImage\" (\n  \"eventId\" uuid NOT NULL,\n  \"license\" text,\n  \"position\" int4 NOT NULL,\n  \"thumbnailUrl\" text,\n  \"url\" text NOT NULL,\n  PRIMARY KEY (\"eventId\", \"position\"),\n  CONSTRAINT \"EventImage_license_check_e6169813\" CHECK (\"license\" IN ('Type1', 'Type3'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"EventImage\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"EventImage\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"EventImage\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "checkConstraint.EventDetailStatus.EventDetailStatus_type_check_cfeaba91",
+    "label": "Add check constraint \"EventDetailStatus_type_check_cfeaba91\" on \"EventDetailStatus\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "EventDetailStatus_type_check_cfeaba91",
+        "table": "EventDetailStatus"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"EventDetailStatus_type_check_cfeaba91\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "EventDetailStatus_type_check_cfeaba91",
+          "public",
+          "\"public\".\"EventDetailStatus\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"EventDetailStatus_type_check_cfeaba91\" on \"EventDetailStatus\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add check constraint \"EventDetailStatus_type_check_cfeaba91\"",
+        "sql": "ALTER TABLE \"public\".\"EventDetailStatus\" ADD CONSTRAINT \"EventDetailStatus_type_check_cfeaba91\" CHECK (\"type\" IN ('overview', 'guide', 'images'))"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify check constraint \"EventDetailStatus_type_check_cfeaba91\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4)) AS \"result\"",
+        "params": [
+          "EventDetailStatus_type_check_cfeaba91",
+          "public",
+          "\"public\".\"EventDetailStatus\"",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.EventImage.EventImage_eventId_idx_6a266d47",
+    "label": "Create index \"EventImage_eventId_idx_6a266d47\" on \"EventImage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "EventImage_eventId_idx_6a266d47",
+        "table": "EventImage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"EventImage_eventId_idx_6a266d47\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"EventImage_eventId_idx_6a266d47\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"EventImage_eventId_idx_6a266d47\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"EventImage_eventId_idx_6a266d47\"",
+        "sql": "CREATE INDEX \"EventImage_eventId_idx_6a266d47\" ON \"public\".\"EventImage\" (\"eventId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"EventImage_eventId_idx_6a266d47\" exists on \"EventImage\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"EventImage_eventId_idx_6a266d47\"",
+          "i",
+          "I",
+          "\"public\".\"EventImage\"",
+          "btree",
+          "[\"eventId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.EventImage.EventImage_eventId_fkey",
+    "label": "Add foreign key \"EventImage_eventId_fkey\" on \"EventImage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "EventImage_eventId_fkey",
+        "table": "EventImage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"EventImage_eventId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "EventImage_eventId_fkey",
+          "public",
+          "\"public\".\"EventImage\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"EventImage_eventId_fkey\" on \"EventImage\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"EventImage_eventId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"EventImage\"\nADD CONSTRAINT \"EventImage_eventId_fkey\"\nFOREIGN KEY (\"eventId\")\nREFERENCES \"public\".\"Event\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"EventImage_eventId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "EventImage_eventId_fkey",
+          "public",
+          "\"public\".\"EventImage\"",
+          "f",
+          "[\"eventId\"]",
+          "\"public\".\"Event\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  }
+]

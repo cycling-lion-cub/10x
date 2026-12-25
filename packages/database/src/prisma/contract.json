@@ -12,6 +12,10 @@
       "model": "EventDetailStatus",
       "namespace": "public"
     },
+    "EventImage": {
+      "model": "EventImage",
+      "namespace": "public"
+    },
     "EventTranslation": {
       "model": "EventTranslation",
       "namespace": "public"
@@ -39,6 +43,10 @@
               {
                 "name": "Guide",
                 "value": "guide"
+              },
+              {
+                "name": "Images",
+                "value": "images"
               }
             ]
           },
@@ -330,6 +338,21 @@
                   "namespace": "public"
                 }
               },
+              "images": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "eventId"
+                  ]
+                },
+                "to": {
+                  "model": "EventImage",
+                  "namespace": "public"
+                }
+              },
               "translations": {
                 "cardinality": "1:N",
                 "on": {
@@ -544,6 +567,90 @@
               },
               "namespaceId": "public",
               "table": "EventDetailStatus"
+            }
+          },
+          "EventImage": {
+            "fields": {
+              "eventId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "license": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "ImageLicense",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "position": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "thumbnailUrl": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "url": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "event": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "eventId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Event",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "eventId": {
+                  "column": "eventId"
+                },
+                "license": {
+                  "column": "license"
+                },
+                "position": {
+                  "column": "position"
+                },
+                "thumbnailUrl": {
+                  "column": "thumbnailUrl"
+                },
+                "url": {
+                  "column": "url"
+                }
+              },
+              "namespaceId": "public",
+              "table": "EventImage"
             }
           },
           "EventTranslation": {
@@ -1223,8 +1330,8 @@
             "EventDetailStatus": {
               "checks": [
                 {
-                  "expression": "\"type\" IN ('overview', 'guide')",
-                  "name": "EventDetailStatus_type_check_f0f37af6",
+                  "expression": "\"type\" IN ('overview', 'guide', 'images')",
+                  "name": "EventDetailStatus_type_check_cfeaba91",
                   "prefix": "EventDetailStatus_type_check"
                 }
               ],
@@ -1312,6 +1419,87 @@
                 "columns": [
                   "eventId",
                   "type"
+                ]
+              },
+              "uniques": []
+            },
+            "EventImage": {
+              "checks": [
+                {
+                  "expression": "\"license\" IN ('Type1', 'Type3')",
+                  "name": "EventImage_license_check_e6169813",
+                  "prefix": "EventImage_license_check"
+                }
+              ],
+              "columns": {
+                "eventId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "license": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "ImageLicense",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "position": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "thumbnailUrl": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "url": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "EventImage_eventId_idx_6a266d47"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "eventId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "EventImage"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Event"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "eventId"
+                  ],
+                  "name": "EventImage_eventId_idx_6a266d47",
+                  "prefix": "EventImage_eventId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "eventId",
+                  "position"
                 ]
               },
               "uniques": []
@@ -1669,7 +1857,8 @@
               "kind": "valueSet",
               "values": [
                 "overview",
-                "guide"
+                "guide",
+                "images"
               ]
             },
             "ImageLicense": {
@@ -1698,7 +1887,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "861c2fafb999825263649dd10b7616351f68276ee31e2fb0445e8b4ea4c5ed44"
+    "storageHash": "57324e4f385c14a9d33cd6d308dcb9b35a95276e1cf468f5c0a067a53fe8ac47"
   },
   "execution": {
     "executionHash": "5a4b699e3f50338f92de5745b68579b5a18abfd91ffe666eacff4d3dd9e54a08",

@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'861c2fafb999825263649dd10b7616351f68276ee31e2fb0445e8b4ea4c5ed44'>;
+  StorageHashBase<'57324e4f385c14a9d33cd6d308dcb9b35a95276e1cf468f5c0a067a53fe8ac47'>;
 export type ExecutionHash =
   ExecutionHashBase<'5a4b699e3f50338f92de5745b68579b5a18abfd91ffe666eacff4d3dd9e54a08'>;
 export type ProfileHash =
@@ -301,9 +301,12 @@ type FieldTypeOverrides = {
       };
       readonly EventDetailStatus: {
         readonly type: {
-          readonly output: 'overview' | 'guide';
-          readonly input: 'overview' | 'guide';
+          readonly output: 'overview' | 'guide' | 'images';
+          readonly input: 'overview' | 'guide' | 'images';
         };
+      };
+      readonly EventImage: {
+        readonly license: { readonly output: 'Type1' | 'Type3'; readonly input: 'Type1' | 'Type3' };
       };
       readonly EventTranslation: {
         readonly language: { readonly output: 'en'; readonly input: 'en' };
@@ -350,9 +353,12 @@ type ColumnTypeOverrides = {
     };
     readonly EventDetailStatus: {
       readonly type: {
-        readonly output: 'overview' | 'guide';
-        readonly input: 'overview' | 'guide';
+        readonly output: 'overview' | 'guide' | 'images';
+        readonly input: 'overview' | 'guide' | 'images';
       };
+    };
+    readonly EventImage: {
+      readonly license: { readonly output: 'Type1' | 'Type3'; readonly input: 'Type1' | 'Type3' };
     };
     readonly EventTranslation: {
       readonly language: { readonly output: 'en'; readonly input: 'en' };
@@ -421,8 +427,9 @@ export namespace Models {
     venue: FieldOutputTypes['public']['Event']['venue'];
     zipcode: FieldOutputTypes['public']['Event']['zipcode'];
     detailStatuses: public_EventDetailStatus[];
+    images: public_EventImage[];
     translations: public_EventTranslation[];
-    readonly [RelationKeys]?: 'detailStatuses' | 'translations';
+    readonly [RelationKeys]?: 'detailStatuses' | 'images' | 'translations';
   };
   export type public_EventDetailStatus = {
     collectedAt: FieldOutputTypes['public']['EventDetailStatus']['collectedAt'];
@@ -431,6 +438,15 @@ export namespace Models {
     lastError: FieldOutputTypes['public']['EventDetailStatus']['lastError'];
     sourceModifiedAt: FieldOutputTypes['public']['EventDetailStatus']['sourceModifiedAt'];
     type: FieldOutputTypes['public']['EventDetailStatus']['type'];
+    event: public_Event;
+    readonly [RelationKeys]?: 'event';
+  };
+  export type public_EventImage = {
+    eventId: FieldOutputTypes['public']['EventImage']['eventId'];
+    license: FieldOutputTypes['public']['EventImage']['license'];
+    position: FieldOutputTypes['public']['EventImage']['position'];
+    thumbnailUrl: FieldOutputTypes['public']['EventImage']['thumbnailUrl'];
+    url: FieldOutputTypes['public']['EventImage']['url'];
     event: public_Event;
     readonly [RelationKeys]?: 'event';
   };
@@ -486,6 +502,7 @@ export declare const models: {
   public: {
     Event: Models.public_Event;
     EventDetailStatus: Models.public_EventDetailStatus;
+    EventImage: Models.public_EventImage;
     EventTranslation: Models.public_EventTranslation;
     Place: Models.public_Place;
     PlaceTranslation: Models.public_PlaceTranslation;
@@ -782,6 +799,64 @@ type ContractBase = Omit<
                 },
               ];
             };
+            readonly EventImage: {
+              columns: {
+                readonly eventId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly license: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly position: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly thumbnailUrl: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly url: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['eventId', 'position'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'EventImage_eventId_idx_6a266d47';
+                  readonly prefix: 'EventImage_eventId_idx';
+                  readonly columns: readonly ['eventId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'EventImage';
+                    readonly columns: readonly ['eventId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Event';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
             readonly EventTranslation: {
               columns: {
                 readonly address: {
@@ -1064,7 +1139,7 @@ type ContractBase = Omit<
           readonly valueSet: {
             readonly DetailType: {
               readonly kind: 'valueSet';
-              readonly values: readonly ['overview', 'guide'];
+              readonly values: readonly ['overview', 'guide', 'images'];
             };
             readonly ImageLicense: {
               readonly kind: 'valueSet';
@@ -1093,6 +1168,10 @@ type ContractBase = Omit<
     readonly EventDetailStatus: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'EventDetailStatus';
+    };
+    readonly EventImage: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'EventImage';
     };
     readonly EventTranslation: {
       readonly namespace: 'public' & NamespaceId;
@@ -1259,6 +1338,17 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['eventId'];
                 };
               };
+              readonly images: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'EventImage';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['eventId'];
+                };
+              };
               readonly translations: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -1368,6 +1458,55 @@ type ContractBase = Omit<
                 readonly lastError: { readonly column: 'lastError' };
                 readonly sourceModifiedAt: { readonly column: 'sourceModifiedAt' };
                 readonly type: { readonly column: 'type' };
+              };
+            };
+          };
+          readonly EventImage: {
+            readonly fields: {
+              readonly eventId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly license: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly position: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly thumbnailUrl: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly url: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly event: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Event';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['eventId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'EventImage';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly eventId: { readonly column: 'eventId' };
+                readonly license: { readonly column: 'license' };
+                readonly position: { readonly column: 'position' };
+                readonly thumbnailUrl: { readonly column: 'thumbnailUrl' };
+                readonly url: { readonly column: 'url' };
               };
             };
           };
@@ -1639,6 +1778,7 @@ type ContractBase = Omit<
             readonly members: readonly [
               { readonly name: 'Overview'; readonly value: 'overview' },
               { readonly name: 'Guide'; readonly value: 'guide' },
+              { readonly name: 'Images'; readonly value: 'images' },
             ];
           };
           readonly ImageLicense: {
@@ -1664,6 +1804,7 @@ type ContractBase = Omit<
           readonly DetailType: readonly [
             { readonly name: 'Overview'; readonly value: 'overview' },
             { readonly name: 'Guide'; readonly value: 'guide' },
+            { readonly name: 'Images'; readonly value: 'images' },
           ];
           readonly ImageLicense: readonly [
             { readonly name: 'Type1'; readonly value: 'Type1' },

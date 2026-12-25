@@ -27,6 +27,7 @@ enum DetailType {
   @@type("pg/text@1")
   Overview = "overview"
   Guide = "guide"
+  Images = "images"
 }
 
 /// 여행지. 칸의 의미는 docs/specs/contracts/data-model.md에 있습니다.
@@ -113,6 +114,7 @@ model Event {
   updatedAt         temporal.UpdatedAt
 
   translations   EventTranslation[]
+  images         EventImage[]
   detailStatuses EventDetailStatus[]
 }
 
@@ -129,6 +131,20 @@ model EventTranslation {
   event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
 
   @@id([eventId, language])
+}
+
+/// 행사 이미지. 행사 하나에 여러 장이 붙습니다. 대표 이미지는 행사에 있고, 여기에는 없을 때가 많습니다.
+model EventImage {
+  eventId      Uuid
+  /// TourAPI가 준 순서대로 1부터 매깁니다.
+  position     Int
+  url          String
+  thumbnailUrl String?
+  license      ImageLicense?
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@id([eventId, position])
 }
 
 /// 행사 수집 상태. 행사 하나에 상세 종류별로 한 줄씩 붙습니다.
