@@ -2,7 +2,7 @@
 
 ## 상태
 
-제안 (팀 확인 필요) · 2026-12-21 작성, 2026-12-22 GraphQL 방식 변경 반영
+제안 (팀 확인 필요) · 2026-12-21 작성, 2026-12-22 GraphQL 방식 변경 반영, 2026-12-25 행사의 `includeEnded`와 `status` 추가
 
 ## 목적
 
@@ -45,6 +45,13 @@ web이 여행지와 행사의 목록, 검색, 상세를 server에 어떻게 요�
 - 대소문자와 띄어쓰기를 구분하지 않습니다. 검색어와 제목 양쪽에서 공백을 빼고 소문자로 바꾼 뒤 비교합니다
 - 로마자 표기 자체가 다른 경우(예: Gyeongbokgung과 Kyungbokgung)는 1차 범위 밖입니다
 
+### 끝난 행사
+
+- `events`는 끝난 행사를 빼고 응답합니다. `includeEnded: true`를 보내면 끝난 행사도 뒤쪽에 함께 응답합니다
+- `search`를 보내도 `includeEnded`는 저절로 켜지지 않습니다. 검색할 때 끝난 행사도 보여 주려면 web이 `includeEnded: true`를 함께 보냅니다
+- 진행 상태는 server가 오늘(한국 날짜)을 기준으로 판정해 `status`로 응답합니다. 사용자 기기의 날짜가 한국과 달라도 모두에게 같은 상태가 보이게 하기 위해서입니다. 판정 규칙은 [목록·검색 스펙](../features/content-list.md)에 있습니다
+- "더 보기"로 이어 받는 동안 한국 날짜가 바뀌면, 첫 요청의 날짜로 판정합니다. 항목이 겹치거나 빠지지 않게 하기 위해서입니다
+
 ### 페이지네이션
 
 - 목록은 커서 방식("더 보기")으로 나눠 받습니다
@@ -55,7 +62,7 @@ web이 여행지와 행사의 목록, 검색, 상세를 server에 어떻게 요�
 ### 응답 칸
 
 - 목록 항목(카드): 내부 ID, 제목, 주소(기본), 대표 이미지 썸네일 주소와 공공누리 유형
-  - 행사는 시작일, 종료일이 더해집니다
+  - 행사는 시작일, 종료일, 진행 상태(`status`)가 더해집니다. 날짜는 `2026-12-25` 형식의 한국 날짜이고, 종료일은 `null`일 수 있습니다
 - 상세: 목록 항목의 칸에 아래가 더해집니다
   - 소개글, 주소(상세), 좌표(위도·경도)
   - 대표 이미지 원본 주소
@@ -66,11 +73,12 @@ web이 여행지와 행사의 목록, 검색, 상세를 server에 어떻게 요�
 
 ```graphql
 enum Lang { EN KO }
+enum EventStatus { UPCOMING ONGOING ENDED }
 
 type Query {
   places(lang: Lang = EN, search: String, first: Int, after: String): PlaceConnection!
   place(id: ID!, lang: Lang = EN): Place
-  events(lang: Lang = EN, search: String, first: Int, after: String): EventConnection!
+  events(lang: Lang = EN, search: String, includeEnded: Boolean = false, first: Int, after: String): EventConnection!
   event(id: ID!, lang: Lang = EN): Event
 }
 
@@ -109,6 +117,8 @@ type PageInfo {
 - [ ] "더 보기"를 누르는 사이 새 콘텐츠가 저장되어도 항목이 겹치거나 빠지지 않는다
 - [ ] 비공개로 바뀐 콘텐츠는 목록과 상세 어디에도 나오지 않는다
 - [ ] 이미지가 없는 콘텐츠도 오류 없이 `null`로 응답한다
+- [ ] `includeEnded`를 생략하면 끝난 행사가 없고, `true`이면 다른 행사 뒤에 나온다
+- [ ] `status`는 server가 있는 곳의 시간대와 상관없이 한국 날짜로 판정된다
 - [ ] 영어 번역이 없는 콘텐츠는 `EN` 목록에 없고 `KO` 목록에는 있다
 
 ## 미정 사항

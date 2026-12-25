@@ -2,6 +2,43 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+type Event {
+  address: String
+
+  """한국 날짜. 없으면 시작일 하루만 진행합니다"""
+  endDate: String
+  id: ID!
+  imageLicense: ImageLicense
+
+  """한국 날짜. 예: 2026-12-25"""
+  startDate: String!
+  status: EventStatus!
+  thumbnailUrl: String
+  title: String!
+}
+
+type EventConnection {
+  edges: [EventEdge!]!
+  pageInfo: PageInfo!
+}
+
+type EventEdge {
+  cursor: String!
+  node: Event!
+}
+
+"""행사의 진행 상태. 한국 날짜로 판정합니다"""
+enum EventStatus {
+  """종료"""
+  ENDED
+
+  """진행 중"""
+  ONGOING
+
+  """예정"""
+  UPCOMING
+}
+
 """공공누리 유형"""
 enum ImageLicense {
   """출처 표시"""
@@ -44,6 +81,19 @@ type PlaceEdge {
 }
 
 type Query {
+  """공개된 행사 목록"""
+  events(
+    after: String
+    first: Int! = 20
+
+    """true이면 끝난 행사도 뒤쪽에 함께 응답합니다."""
+    includeEnded: Boolean! = false
+    lang: Lang! = EN
+
+    """고른 언어의 제목에서 찾습니다. 대소문자와 띄어쓰기를 구분하지 않습니다."""
+    search: String
+  ): EventConnection!
+
   """공개된 여행지 목록"""
   places(
     after: String
