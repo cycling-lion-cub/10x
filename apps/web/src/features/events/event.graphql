@@ -1,0 +1,23 @@
+query Event($id: ID!, $lang: Lang!) {
+  event(id: $id, lang: $lang) {
+    id
+    title
+    address
+    addressDetail
+    latitude
+    longitude
+    imageUrl
+    startDate
+    endDate
+    status
+    overview
+    venue
+    hours
+    fee
+    program
+    ageLimit
+    duration
+    phone
+    homepage
+  }
+}

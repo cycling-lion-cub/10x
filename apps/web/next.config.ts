@@ -20,6 +20,11 @@ const nextConfig: NextConfig = {
       destination: "/en/:page",
       permanent: false,
     },
+    {
+      source: "/events/:id",
+      destination: "/en/events/:id",
+      permanent: false,
+    },
   ],
   // 이 폴더의 AGENTS.md는 직접 관리해서 자동 생성을 끕니다.
   agentRules: false,

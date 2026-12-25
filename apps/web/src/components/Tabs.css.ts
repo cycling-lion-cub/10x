@@ -14,6 +14,6 @@ export const tab = style({
   color: "#555",
   textDecoration: "none",
   selectors: {
-    '&[aria-current="page"]': { color: "#000", fontWeight: 700 },
+    "&[aria-current]": { color: "#000", fontWeight: 700 },
   },
 });
