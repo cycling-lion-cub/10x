@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'77bac9e303914da6a245f83e90ba5cc5636f96599808ad6de3db6c4090bff8cc'>;
+  StorageHashBase<'aadf02fd8ee3d37f6321af55c161ce7927e2405f9c55fb4a85f94afa4a34af4a'>;
 export type ExecutionHash =
-  ExecutionHashBase<'74900c04f97c084bb44b0ec68f492564ef896c3646e255481d7a55b8ceca6e32'>;
+  ExecutionHashBase<'5a4b699e3f50338f92de5745b68579b5a18abfd91ffe666eacff4d3dd9e54a08'>;
 export type ProfileHash =
   ProfileHashBase<'acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310'>;
 
@@ -293,6 +293,15 @@ type ParameterizedOutputTypeFunctions = PgParameterizedOutputTypes;
 type FieldTypeOverrides = {
   readonly public: {
     readonly models: {
+      readonly Event: {
+        readonly imageLicense: {
+          readonly output: 'Type1' | 'Type3';
+          readonly input: 'Type1' | 'Type3';
+        };
+      };
+      readonly EventTranslation: {
+        readonly language: { readonly output: 'en'; readonly input: 'en' };
+      };
       readonly Place: {
         readonly imageLicense: {
           readonly output: 'Type1' | 'Type3';
@@ -327,6 +336,15 @@ export type FieldInputTypes = FieldTypesFromDomain<
 >;
 type ColumnTypeOverrides = {
   readonly public: {
+    readonly Event: {
+      readonly imageLicense: {
+        readonly output: 'Type1' | 'Type3';
+        readonly input: 'Type1' | 'Type3';
+      };
+    };
+    readonly EventTranslation: {
+      readonly language: { readonly output: 'en'; readonly input: 'en' };
+    };
     readonly Place: {
       readonly imageLicense: {
         readonly output: 'Type1' | 'Type3';
@@ -358,6 +376,43 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
+  export type public_Event = {
+    address: FieldOutputTypes['public']['Event']['address'];
+    addressDetail: FieldOutputTypes['public']['Event']['addressDetail'];
+    category1: FieldOutputTypes['public']['Event']['category1'];
+    category2: FieldOutputTypes['public']['Event']['category2'];
+    category3: FieldOutputTypes['public']['Event']['category3'];
+    createdAt: FieldOutputTypes['public']['Event']['createdAt'];
+    districtCode: FieldOutputTypes['public']['Event']['districtCode'];
+    endDate: FieldOutputTypes['public']['Event']['endDate'];
+    id: FieldOutputTypes['public']['Event']['id'];
+    imageLicense: FieldOutputTypes['public']['Event']['imageLicense'];
+    imageUrl: FieldOutputTypes['public']['Event']['imageUrl'];
+    isPublic: FieldOutputTypes['public']['Event']['isPublic'];
+    latitude: FieldOutputTypes['public']['Event']['latitude'];
+    longitude: FieldOutputTypes['public']['Event']['longitude'];
+    overview: FieldOutputTypes['public']['Event']['overview'];
+    regionCode: FieldOutputTypes['public']['Event']['regionCode'];
+    startDate: FieldOutputTypes['public']['Event']['startDate'];
+    thumbnailUrl: FieldOutputTypes['public']['Event']['thumbnailUrl'];
+    title: FieldOutputTypes['public']['Event']['title'];
+    tourApiId: FieldOutputTypes['public']['Event']['tourApiId'];
+    tourApiModifiedAt: FieldOutputTypes['public']['Event']['tourApiModifiedAt'];
+    updatedAt: FieldOutputTypes['public']['Event']['updatedAt'];
+    zipcode: FieldOutputTypes['public']['Event']['zipcode'];
+    translations: public_EventTranslation[];
+    readonly [RelationKeys]?: 'translations';
+  };
+  export type public_EventTranslation = {
+    address: FieldOutputTypes['public']['EventTranslation']['address'];
+    eventId: FieldOutputTypes['public']['EventTranslation']['eventId'];
+    language: FieldOutputTypes['public']['EventTranslation']['language'];
+    overview: FieldOutputTypes['public']['EventTranslation']['overview'];
+    sourceModifiedAt: FieldOutputTypes['public']['EventTranslation']['sourceModifiedAt'];
+    title: FieldOutputTypes['public']['EventTranslation']['title'];
+    event: public_Event;
+    readonly [RelationKeys]?: 'event';
+  };
   export type public_Place = {
     address: FieldOutputTypes['public']['Place']['address'];
     addressDetail: FieldOutputTypes['public']['Place']['addressDetail'];
@@ -398,6 +453,8 @@ export namespace Models {
 
 export declare const models: {
   public: {
+    Event: Models.public_Event;
+    EventTranslation: Models.public_EventTranslation;
     Place: Models.public_Place;
     PlaceTranslation: Models.public_PlaceTranslation;
   };
@@ -421,6 +478,225 @@ type ContractBase = Omit<
         readonly kind: 'postgres-schema';
         readonly entries: {
           readonly table: {
+            readonly Event: {
+              columns: {
+                readonly address: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly addressDetail: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly category1: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly category2: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly category3: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly districtCode: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly endDate: {
+                  readonly dataType: 'pg/date';
+                  readonly codecId: 'pg/date-string@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly imageLicense: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly imageUrl: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly isPublic: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', true>;
+                  };
+                  readonly many: false;
+                };
+                readonly latitude: {
+                  readonly dataType: 'pg/float8';
+                  readonly codecId: 'pg/float8@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly longitude: {
+                  readonly dataType: 'pg/float8';
+                  readonly codecId: 'pg/float8@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly overview: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly regionCode: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly startDate: {
+                  readonly dataType: 'pg/date';
+                  readonly codecId: 'pg/date-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly thumbnailUrl: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly title: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly tourApiId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly tourApiModifiedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly zipcode: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['tourApiId'] }];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
+            readonly EventTranslation: {
+              columns: {
+                readonly address: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly eventId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly language: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly overview: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly sourceModifiedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly title: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['eventId', 'language'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'EventTranslation_eventId_idx_6a266d47';
+                  readonly prefix: 'EventTranslation_eventId_idx';
+                  readonly columns: readonly ['eventId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'EventTranslation';
+                    readonly columns: readonly ['eventId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Event';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
             readonly Place: {
               columns: {
                 readonly address: {
@@ -659,6 +935,11 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
+    readonly Event: { readonly namespace: 'public' & NamespaceId; readonly model: 'Event' };
+    readonly EventTranslation: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'EventTranslation';
+    };
     readonly Place: { readonly namespace: 'public' & NamespaceId; readonly model: 'Place' };
     readonly PlaceTranslation: {
       readonly namespace: 'public' & NamespaceId;
@@ -669,6 +950,214 @@ type ContractBase = Omit<
     readonly namespaces: {
       readonly public: {
         readonly models: {
+          readonly Event: {
+            readonly fields: {
+              readonly address: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly addressDetail: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly category1: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly category2: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly category3: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly districtCode: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly endDate: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/date-string@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly imageLicense: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly imageUrl: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly isPublic: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly latitude: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
+              };
+              readonly longitude: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
+              };
+              readonly overview: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly regionCode: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly startDate: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/date-string@1' };
+              };
+              readonly thumbnailUrl: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly tourApiId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly tourApiModifiedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly zipcode: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly translations: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'EventTranslation';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['eventId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'Event';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly address: { readonly column: 'address' };
+                readonly addressDetail: { readonly column: 'addressDetail' };
+                readonly category1: { readonly column: 'category1' };
+                readonly category2: { readonly column: 'category2' };
+                readonly category3: { readonly column: 'category3' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly districtCode: { readonly column: 'districtCode' };
+                readonly endDate: { readonly column: 'endDate' };
+                readonly id: { readonly column: 'id' };
+                readonly imageLicense: { readonly column: 'imageLicense' };
+                readonly imageUrl: { readonly column: 'imageUrl' };
+                readonly isPublic: { readonly column: 'isPublic' };
+                readonly latitude: { readonly column: 'latitude' };
+                readonly longitude: { readonly column: 'longitude' };
+                readonly overview: { readonly column: 'overview' };
+                readonly regionCode: { readonly column: 'regionCode' };
+                readonly startDate: { readonly column: 'startDate' };
+                readonly thumbnailUrl: { readonly column: 'thumbnailUrl' };
+                readonly title: { readonly column: 'title' };
+                readonly tourApiId: { readonly column: 'tourApiId' };
+                readonly tourApiModifiedAt: { readonly column: 'tourApiModifiedAt' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+                readonly zipcode: { readonly column: 'zipcode' };
+              };
+            };
+          };
+          readonly EventTranslation: {
+            readonly fields: {
+              readonly address: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly eventId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly language: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly overview: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly sourceModifiedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly event: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Event';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['eventId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'EventTranslation';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly address: { readonly column: 'address' };
+                readonly eventId: { readonly column: 'eventId' };
+                readonly language: { readonly column: 'language' };
+                readonly overview: { readonly column: 'overview' };
+                readonly sourceModifiedAt: { readonly column: 'sourceModifiedAt' };
+                readonly title: { readonly column: 'title' };
+              };
+            };
+          };
           readonly Place: {
             readonly fields: {
               readonly address: {
@@ -934,6 +1423,43 @@ type ContractBase = Omit<
     readonly executionHash: ExecutionHash;
     readonly mutations: {
       readonly defaults: readonly [
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'Event';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv7'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'Event';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'Event';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
         {
           readonly onCreate: {
             readonly id: 'timestampNow';

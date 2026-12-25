@@ -64,3 +64,49 @@ model PlaceTranslation {
 
   @@id([placeId, language])
 }
+
+/// 행사. 칸의 의미는 docs/specs/contracts/data-model.md에 있습니다.
+model Event {
+  id                Uuid               @id @onCreate(uuid(7))
+  tourApiId         String             @unique
+  title             String
+  /// 한국 날짜입니다. 시각은 저장하지 않습니다.
+  startDate         Date
+  /// 한국 날짜입니다. 비어 있으면 시작일 하루만 진행합니다.
+  endDate           Date?
+  overview          String?
+  address           String?
+  addressDetail     String?
+  zipcode           String?
+  latitude          Float?
+  longitude         Float?
+  regionCode        String?
+  districtCode      String?
+  category1         String?
+  category2         String?
+  category3         String?
+  imageUrl          String?
+  thumbnailUrl      String?
+  imageLicense      ImageLicense?
+  tourApiModifiedAt DateTime
+  isPublic          Boolean            @default(true)
+  createdAt         DateTime           @default(now()) @onCreate(now())
+  updatedAt         temporal.UpdatedAt
+
+  translations EventTranslation[]
+}
+
+/// 행사 번역. 행사 하나에 언어별로 한 줄씩 붙습니다.
+model EventTranslation {
+  eventId          Uuid
+  language         TranslationLanguage
+  title            String
+  overview         String?
+  address          String?
+  /// 번역한 원본의 TourAPI 수정일. 행사의 수정일보다 오래되면 다시 번역합니다.
+  sourceModifiedAt DateTime
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@id([eventId, language])
+}
