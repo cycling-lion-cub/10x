@@ -94,22 +94,37 @@ function PhotoGrid({ photos, title }: Props) {
   const messages = MESSAGES[useLang()].eventDetail;
   // 브라우저의 dialog가 Esc로 닫기와, 닫은 뒤 버튼으로 포커스를 돌려놓는 일을 맡습니다.
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const allPhotosRef = useRef<HTMLDivElement>(null);
+
+  /** 전체 보기를 열고, 누른 사진이 보이는 곳으로 옮깁니다. */
+  const openAt = (index: number) => {
+    dialogRef.current?.showModal();
+    allPhotosRef.current?.children[index]?.scrollIntoView();
+  };
 
   return (
     <>
       <div className={styles.grid}>
         {photos.slice(0, 5).map((url, index) => (
-          <CardImage
+          <button
             key={url}
-            className={styles.gridImage}
-            url={url}
-            alt={messages.photoAlt(title, index + 1)}
-          />
+            type="button"
+            className={styles.gridPhoto}
+            aria-haspopup="dialog"
+            onClick={() => openAt(index)}
+          >
+            <CardImage
+              className={styles.gridImage}
+              url={url}
+              alt={messages.photoAlt(title, index + 1)}
+            />
+          </button>
         ))}
         <button
           type="button"
           className={styles.showAll}
-          onClick={() => dialogRef.current?.showModal()}
+          aria-haspopup="dialog"
+          onClick={() => openAt(0)}
         >
           {messages.showAllPhotos}
         </button>
@@ -124,7 +139,7 @@ function PhotoGrid({ photos, title }: Props) {
             {messages.close}
           </button>
         </div>
-        <div className={styles.allPhotos}>
+        <div ref={allPhotosRef} className={styles.allPhotos}>
           {photos.map((url, index) => (
             <CardImage
               key={url}

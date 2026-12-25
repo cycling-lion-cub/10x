@@ -74,16 +74,25 @@ export const grid = style({
   "@media": { [WIDE]: { display: "grid" } },
 });
 
+export const gridPhoto = style({
+  minWidth: 0,
+  minHeight: 0,
+  padding: 0,
+  border: "none",
+  background: "none",
+  cursor: "pointer",
+  // 모서리를 둥글게 자르는 칸 안에서도 포커스 표시가 보이게 안쪽에 그립니다.
+  ":focus-visible": { outline: "3px solid #000", outlineOffset: -3 },
+  selectors: { "&:first-child": { gridRow: "span 2" } },
+});
+
 export const gridImage = style({
   display: "block",
   width: "100%",
   height: "100%",
-  minWidth: 0,
-  minHeight: 0,
   // 공공누리 3유형은 변경 금지라서 자르지 않습니다.
   objectFit: "contain",
   background: "#eee",
-  selectors: { "&:first-child": { gridRow: "span 2" } },
 });
 
 export const showAll = style({
@@ -127,6 +136,8 @@ export const allPhotos = style({
 
 export const fullImage = style({
   display: "block",
+  // 누른 사진으로 옮길 때, 위에 붙어 있는 닫기 줄에 가리지 않게 합니다.
+  scrollMarginTop: 72,
   // 작은 사진은 늘리면 흐려져서 원래 크기까지만 보여 줍니다.
   maxWidth: "100%",
   justifySelf: "center",
