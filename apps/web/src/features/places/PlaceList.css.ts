@@ -11,10 +11,12 @@ export const list = style({
 });
 
 export const card = style({
-  padding: 16,
+  overflow: "hidden",
   border: "1px solid #ddd",
   borderRadius: 8,
 });
+
+export const content = style({ padding: 16 });
 
 export const title = style({ margin: 0, fontSize: 18 });
 
