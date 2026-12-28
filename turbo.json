@@ -20,7 +20,8 @@
     },
     "collect": {
       "dependsOn": ["^build"],
-      "cache": false
+      "cache": false,
+      "passThroughEnv": ["TOURAPI_CALL_LIMIT"]
     }
   }
 }

@@ -3,6 +3,7 @@ import { Injectable } from "@nestjs/common";
 const BASE_URL = "https://apis.data.go.kr/B551011/KorService2";
 const PAGE_SIZE = 1000;
 const TIMEOUT = 30_000;
+const DEFAULT_CALL_LIMIT = 950;
 
 /** 목록 응답에서 저장하는 칸입니다. 값이 없으면 ""로 옵니다. */
 export type TourApiContent = {
@@ -72,9 +73,18 @@ type TourApiBody<Item> = {
   items: "" | { item: Item[] };
 };
 
+/** 정해 둔 호출 수를 다 써서 멈춥니다. 실패가 아니며, 다음 실행에서 이어 받습니다. */
+export class TourApiCallLimitError extends Error {
+  constructor(limit: number) {
+    super(`TourAPI를 정해 둔 ${limit}번까지 불러 멈춥니다.`);
+  }
+}
+
 @Injectable()
 export class TourApiService {
   private readonly serviceKey: string;
+  private readonly callLimit = readCallLimit();
+  private calls = 0;
 
   constructor() {
     const serviceKey = process.env.TOURAPI_SERVICE_KEY;
@@ -84,6 +94,11 @@ export class TourApiService {
       );
     }
     this.serviceKey = serviceKey;
+  }
+
+  /** 프로그램을 켠 뒤 TourAPI를 부른 횟수입니다. 실패한 호출도 셉니다. */
+  get callCount() {
+    return this.calls;
   }
 
   /** 기준일에 진행 중이거나 그 뒤에 열리는 행사를 한 페이지씩 받습니다. date는 20261225 형식입니다. */
@@ -156,6 +171,11 @@ export class TourApiService {
     operation: string,
     params: Record<string, string>,
   ): Promise<TourApiBody<Item>> {
+    if (this.calls >= this.callLimit) {
+      throw new TourApiCallLimitError(this.callLimit);
+    }
+    this.calls++;
+
     const query = new URLSearchParams({
       serviceKey: this.serviceKey,
       MobileOS: "ETC",
@@ -178,6 +198,17 @@ export class TourApiService {
     }
     return result.body;
   }
+}
+
+function readCallLimit() {
+  const value = process.env.TOURAPI_CALL_LIMIT;
+  if (!value) return DEFAULT_CALL_LIMIT;
+  const limit = Number(value);
+  // 잘못 적은 값 때문에 제한 없이 부르지 않게 합니다.
+  if (!Number.isInteger(limit) || limit < 1) {
+    throw new Error("TOURAPI_CALL_LIMIT에는 1 이상의 정수를 적어야 합니다.");
+  }
+  return limit;
 }
 
 function toItems<Item>({ items }: TourApiBody<Item>): Item[] {
