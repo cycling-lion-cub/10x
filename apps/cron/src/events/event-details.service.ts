@@ -1,6 +1,9 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { toHttps, toImageLicense } from "../contents/to-content.js";
-import { TourApiService } from "../tour-api/tour-api.service.js";
+import {
+  TourApiCallLimitError,
+  TourApiService,
+} from "../tour-api/tour-api.service.js";
 import {
   EventDetailsRepository,
   type DetailType,
@@ -84,6 +87,13 @@ export class EventDetailsService {
       try {
         details = await fetchDetails(event.tourApiId);
       } catch (error) {
+        if (error instanceof TourApiCallLimitError) {
+          // 부르지 않았으므로 실패로 기록하지 않습니다.
+          this.logger.log(
+            `행사 ${name} ${result.pending}건 가운데 ${result.saved}건을 저장하고 멈춥니다. 실패 ${result.failed}`,
+          );
+          throw error;
+        }
         const { message } = error as Error;
         await this.eventDetailsRepository.saveFailure(event, type, message);
         this.logger.warn(
