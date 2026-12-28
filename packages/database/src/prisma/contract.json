@@ -24,6 +24,14 @@
       "model": "Place",
       "namespace": "public"
     },
+    "PlaceDetailStatus": {
+      "model": "PlaceDetailStatus",
+      "namespace": "public"
+    },
+    "PlaceImage": {
+      "model": "PlaceImage",
+      "namespace": "public"
+    },
     "PlaceTranslation": {
       "model": "PlaceTranslation",
       "namespace": "public"
@@ -60,6 +68,27 @@
               {
                 "name": "Type3",
                 "value": "Type3"
+              }
+            ]
+          },
+          "PlaceDetailType": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "Overview",
+                "value": "overview"
+              },
+              {
+                "name": "Guide",
+                "value": "guide"
+              },
+              {
+                "name": "Fee",
+                "value": "fee"
+              },
+              {
+                "name": "Images",
+                "value": "images"
               }
             ]
           },
@@ -787,6 +816,13 @@
                   "kind": "scalar"
                 }
               },
+              "closedDays": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "createdAt": {
                 "nullable": false,
                 "type": {
@@ -798,6 +834,27 @@
                 }
               },
               "districtCode": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "fee": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "homepage": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "hours": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
@@ -853,6 +910,20 @@
                 }
               },
               "overview": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "parking": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "phone": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
@@ -929,6 +1000,36 @@
               }
             },
             "relations": {
+              "detailStatuses": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "placeId"
+                  ]
+                },
+                "to": {
+                  "model": "PlaceDetailStatus",
+                  "namespace": "public"
+                }
+              },
+              "images": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "placeId"
+                  ]
+                },
+                "to": {
+                  "model": "PlaceImage",
+                  "namespace": "public"
+                }
+              },
               "translations": {
                 "cardinality": "1:N",
                 "on": {
@@ -962,11 +1063,23 @@
                 "category3": {
                   "column": "category3"
                 },
+                "closedDays": {
+                  "column": "closedDays"
+                },
                 "createdAt": {
                   "column": "createdAt"
                 },
                 "districtCode": {
                   "column": "districtCode"
+                },
+                "fee": {
+                  "column": "fee"
+                },
+                "homepage": {
+                  "column": "homepage"
+                },
+                "hours": {
+                  "column": "hours"
                 },
                 "id": {
                   "column": "id"
@@ -988,6 +1101,12 @@
                 },
                 "overview": {
                   "column": "overview"
+                },
+                "parking": {
+                  "column": "parking"
+                },
+                "phone": {
+                  "column": "phone"
                 },
                 "regionCode": {
                   "column": "regionCode"
@@ -1016,6 +1135,200 @@
               },
               "namespaceId": "public",
               "table": "Place"
+            }
+          },
+          "PlaceDetailStatus": {
+            "fields": {
+              "collectedAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "failureCount": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "lastError": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "placeId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "rawItems": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/json@1",
+                  "kind": "scalar"
+                }
+              },
+              "sourceModifiedAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "type": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "PlaceDetailType",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              }
+            },
+            "relations": {
+              "place": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "placeId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Place",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "collectedAt": {
+                  "column": "collectedAt"
+                },
+                "failureCount": {
+                  "column": "failureCount"
+                },
+                "lastError": {
+                  "column": "lastError"
+                },
+                "placeId": {
+                  "column": "placeId"
+                },
+                "rawItems": {
+                  "column": "rawItems"
+                },
+                "sourceModifiedAt": {
+                  "column": "sourceModifiedAt"
+                },
+                "type": {
+                  "column": "type"
+                }
+              },
+              "namespaceId": "public",
+              "table": "PlaceDetailStatus"
+            }
+          },
+          "PlaceImage": {
+            "fields": {
+              "license": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "ImageLicense",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "placeId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "position": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "thumbnailUrl": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "url": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "place": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "placeId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Place",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "license": {
+                  "column": "license"
+                },
+                "placeId": {
+                  "column": "placeId"
+                },
+                "position": {
+                  "column": "position"
+                },
+                "thumbnailUrl": {
+                  "column": "thumbnailUrl"
+                },
+                "url": {
+                  "column": "url"
+                }
+              },
+              "namespaceId": "public",
+              "table": "PlaceImage"
             }
           },
           "PlaceTranslation": {
@@ -1632,6 +1945,11 @@
                   "dataType": "pg/text",
                   "nullable": true
                 },
+                "closedDays": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
                 "createdAt": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
@@ -1645,6 +1963,21 @@
                   }
                 },
                 "districtCode": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "fee": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "homepage": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "hours": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": true
@@ -1690,6 +2023,16 @@
                   "nullable": true
                 },
                 "overview": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "parking": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "phone": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": true
@@ -1761,6 +2104,188 @@
                   ]
                 }
               ]
+            },
+            "PlaceDetailStatus": {
+              "checks": [
+                {
+                  "expression": "\"type\" IN ('overview', 'guide', 'fee', 'images')",
+                  "name": "PlaceDetailStatus_type_check_1220d990",
+                  "prefix": "PlaceDetailStatus_type_check"
+                }
+              ],
+              "columns": {
+                "collectedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "failureCount": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "kind": "literal",
+                    "value": 0
+                  },
+                  "nullable": false
+                },
+                "lastError": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "placeId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "rawItems": {
+                  "codecId": "pg/json@1",
+                  "dataType": "pg/json",
+                  "nullable": true
+                },
+                "sourceModifiedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "type": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "PlaceDetailType",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "PlaceDetailStatus_placeId_idx_918e92e1"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "placeId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "PlaceDetailStatus"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Place"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "placeId"
+                  ],
+                  "name": "PlaceDetailStatus_placeId_idx_918e92e1",
+                  "prefix": "PlaceDetailStatus_placeId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "placeId",
+                  "type"
+                ]
+              },
+              "uniques": []
+            },
+            "PlaceImage": {
+              "checks": [
+                {
+                  "expression": "\"license\" IN ('Type1', 'Type3')",
+                  "name": "PlaceImage_license_check_e6169813",
+                  "prefix": "PlaceImage_license_check"
+                }
+              ],
+              "columns": {
+                "license": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "ImageLicense",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "placeId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "position": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "thumbnailUrl": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "url": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "PlaceImage_placeId_idx_918e92e1"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "placeId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "PlaceImage"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Place"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "placeId"
+                  ],
+                  "name": "PlaceImage_placeId_idx_918e92e1",
+                  "prefix": "PlaceImage_placeId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "placeId",
+                  "position"
+                ]
+              },
+              "uniques": []
             },
             "PlaceTranslation": {
               "checks": [
@@ -1868,6 +2393,15 @@
                 "Type3"
               ]
             },
+            "PlaceDetailType": {
+              "kind": "valueSet",
+              "values": [
+                "overview",
+                "guide",
+                "fee",
+                "images"
+              ]
+            },
             "PlaceType": {
               "kind": "valueSet",
               "values": [
@@ -1887,7 +2421,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "57324e4f385c14a9d33cd6d308dcb9b35a95276e1cf468f5c0a067a53fe8ac47"
+    "storageHash": "922d04b38e5feb1d38271434e33f09fc8a58d1271089c4e673a0ac0045aa1857"
   },
   "execution": {
     "executionHash": "5a4b699e3f50338f92de5745b68579b5a18abfd91ffe666eacff4d3dd9e54a08",

@@ -22,11 +22,20 @@ enum TranslationLanguage {
   En = "en"
 }
 
-/// 콘텐츠마다 따로 받는 상세의 종류
+/// 행사마다 따로 받는 상세의 종류
 enum DetailType {
   @@type("pg/text@1")
   Overview = "overview"
   Guide = "guide"
+  Images = "images"
+}
+
+/// 여행지마다 따로 받는 상세의 종류. 관광지는 요금을 이용 안내와 따로 받습니다.
+enum PlaceDetailType {
+  @@type("pg/text@1")
+  Overview = "overview"
+  Guide = "guide"
+  Fee = "fee"
   Images = "images"
 }
 
@@ -37,6 +46,15 @@ model Place {
   type              PlaceType
   title             String
   overview          String?
+  /// TourAPI 원문 그대로입니다. 주소만 있기도 하고 설명이 섞여 있기도 합니다.
+  homepage          String?
+  /// 기관 이름이 함께 오거나 여러 줄이기도 합니다.
+  phone             String?
+  /// 여는 시간. 여러 줄이거나 설명이 섞여 있기도 합니다.
+  hours             String?
+  closedDays        String?
+  fee               String?
+  parking           String?
   address           String?
   addressDetail     String?
   zipcode           String?
@@ -55,7 +73,9 @@ model Place {
   createdAt         DateTime           @default(now()) @onCreate(now())
   updatedAt         temporal.UpdatedAt
 
-  translations PlaceTranslation[]
+  translations   PlaceTranslation[]
+  images         PlaceImage[]
+  detailStatuses PlaceDetailStatus[]
 }
 
 /// 여행지 번역. 여행지 하나에 언어별로 한 줄씩 붙습니다.
@@ -71,6 +91,39 @@ model PlaceTranslation {
   place Place @relation(fields: [placeId], references: [id], onDelete: Cascade)
 
   @@id([placeId, language])
+}
+
+/// 여행지 이미지. 여행지 하나에 여러 장이 붙습니다. 대표 이미지는 여행지에 있고, 여기에도 있을 때가 있습니다.
+model PlaceImage {
+  placeId      Uuid
+  /// TourAPI가 준 순서대로 1부터 매깁니다.
+  position     Int
+  url          String
+  thumbnailUrl String?
+  license      ImageLicense?
+
+  place Place @relation(fields: [placeId], references: [id], onDelete: Cascade)
+
+  @@id([placeId, position])
+}
+
+/// 여행지 수집 상태. 여행지 하나에 상세 종류별로 한 줄씩 붙습니다.
+model PlaceDetailStatus {
+  placeId          Uuid
+  type             PlaceDetailType
+  /// 마지막으로 받은 시각. 아직 받지 못했으면 비어 있습니다.
+  collectedAt      DateTime?
+  /// 받은 상세의 TourAPI 수정일. 비어 있거나 여행지의 수정일과 다르면 다시 받습니다.
+  sourceModifiedAt DateTime?
+  /// 마지막으로 받은 뒤 이어서 실패한 횟수
+  failureCount     Int       @default(0)
+  lastError        String?
+  /// TourAPI가 준 항목 그대로입니다. 나중에 저장할 칸을 더할 때 다시 받지 않으려고 둡니다.
+  rawItems         Json?
+
+  place Place @relation(fields: [placeId], references: [id], onDelete: Cascade)
+
+  @@id([placeId, type])
 }
 
 /// 행사. 칸의 의미는 docs/specs/contracts/data-model.md에 있습니다.
